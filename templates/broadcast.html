@@ -1,23 +1,18 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
+
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>🤖 مسابقة روبوتات التداول</title>
     <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
     <style>
         :root {
-            --bg-primary: #0a0a1a;
-            --bg-secondary: #1a1432;
-            --bg-card: rgba(30, 30, 60, 0.5);
+            --bg: #0a0a1a;
+            --card: rgba(30, 30, 60, 0.5);
             --gold: #ffd700;
-            --gold-light: #ffed4a;
             --green: #00ff88;
             --red: #ff6b6b;
-            --blue: #4facfe;
-            --purple: #a855f7;
-            --text-primary: #ffffff;
-            --text-secondary: rgba(255, 255, 255, 0.7);
         }
 
         * {
@@ -28,30 +23,21 @@
 
         body {
             font-family: 'Tajawal', sans-serif;
-            background: linear-gradient(135deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
-            color: var(--text-primary);
+            background: linear-gradient(135deg, #0a0a1a, #1a1432);
+            color: #fff;
             min-height: 100vh;
-            overflow-x: hidden;
             padding-bottom: 80px;
         }
 
-        /* Header */
         .header {
             background: rgba(10, 10, 26, 0.95);
-            backdrop-filter: blur(20px);
             padding: 15px 20px;
             position: sticky;
             top: 0;
             z-index: 100;
-            border-bottom: 1px solid rgba(255, 215, 0, 0.1);
-        }
-
-        .header-content {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            max-width: 1200px;
-            margin: 0 auto;
         }
 
         .logo {
@@ -67,10 +53,9 @@
         .logo-text {
             font-size: 18px;
             font-weight: 700;
-            background: linear-gradient(135deg, var(--gold), var(--gold-light));
+            background: linear-gradient(135deg, var(--gold), #ffed4a);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
-            background-clip: text;
         }
 
         .live-badge {
@@ -81,7 +66,6 @@
             padding: 6px 12px;
             border-radius: 20px;
             font-size: 12px;
-            font-weight: 600;
         }
 
         .live-dot {
@@ -93,15 +77,26 @@
         }
 
         @keyframes pulse {
-            0%, 100% { opacity: 1; transform: scale(1); }
-            50% { opacity: 0.5; transform: scale(1.2); }
+
+            0%,
+            100% {
+                opacity: 1
+            }
+
+            50% {
+                opacity: 0.5
+            }
         }
 
-        /* Carousel Container */
+        /* Carousel */
         .carousel-container {
             width: 100%;
             max-width: 500px;
             margin: 20px auto;
+            padding: 0 15px;
+        }
+
+        .carousel-wrapper {
             position: relative;
             overflow: hidden;
             border-radius: 20px;
@@ -109,19 +104,17 @@
 
         .carousel {
             display: flex;
-            transition: transform 0.5s ease;
+            transition: transform 0.5s ease-out;
         }
 
         .carousel-slide {
             min-width: 100%;
             padding: 25px;
-            background: var(--bg-card);
-            backdrop-filter: blur(20px);
+            background: var(--card);
             border-radius: 20px;
             border: 1px solid rgba(255, 215, 0, 0.1);
         }
 
-        /* Slide Types */
         .slide-header {
             text-align: center;
             margin-bottom: 20px;
@@ -136,12 +129,7 @@
 
         .slide-subtitle {
             font-size: 14px;
-            color: var(--text-secondary);
-        }
-
-        /* Leaderboard Slide */
-        .leaderboard-list {
-            list-style: none;
+            opacity: 0.7;
         }
 
         .leaderboard-item {
@@ -152,12 +140,6 @@
             background: rgba(255, 255, 255, 0.03);
             border-radius: 12px;
             margin-bottom: 10px;
-            transition: all 0.3s ease;
-        }
-
-        .leaderboard-item:hover {
-            background: rgba(255, 215, 0, 0.1);
-            transform: translateX(-5px);
         }
 
         .leader-info {
@@ -177,22 +159,23 @@
             font-size: 12px;
         }
 
-        .rank-1 { background: linear-gradient(135deg, #ffd700, #ffed4a); color: #000; }
-        .rank-2 { background: linear-gradient(135deg, #c0c0c0, #e8e8e8); color: #000; }
-        .rank-3 { background: linear-gradient(135deg, #cd7f32, #daa06d); color: #000; }
-        .rank-other { background: rgba(255, 255, 255, 0.1); color: #fff; }
-
-        .leader-name {
-            font-weight: 600;
+        .rank-1 {
+            background: linear-gradient(135deg, #ffd700, #ffed4a);
+            color: #000;
         }
 
-        .leader-strategy {
-            font-size: 12px;
-            color: var(--text-secondary);
+        .rank-2 {
+            background: linear-gradient(135deg, #c0c0c0, #e8e8e8);
+            color: #000;
         }
 
-        .leader-points {
-            text-align: left;
+        .rank-3 {
+            background: linear-gradient(135deg, #cd7f32, #daa06d);
+            color: #000;
+        }
+
+        .rank-other {
+            background: rgba(255, 255, 255, 0.1);
         }
 
         .points-value {
@@ -200,7 +183,6 @@
             color: var(--green);
         }
 
-        /* Live Trade Slide */
         .trade-card {
             background: rgba(255, 255, 255, 0.03);
             border-radius: 15px;
@@ -243,15 +225,6 @@
             margin: 10px 0;
         }
 
-        .trade-reason {
-            font-size: 14px;
-            color: var(--text-secondary);
-            padding: 10px;
-            background: rgba(255, 255, 255, 0.03);
-            border-radius: 10px;
-        }
-
-        /* Stats Grid */
         .stats-grid {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
@@ -278,10 +251,9 @@
 
         .stat-label {
             font-size: 12px;
-            color: var(--text-secondary);
+            opacity: 0.7;
         }
 
-        /* Carousel Dots */
         .carousel-dots {
             display: flex;
             justify-content: center;
@@ -295,7 +267,7 @@
             border-radius: 50%;
             background: rgba(255, 215, 0, 0.3);
             cursor: pointer;
-            transition: all 0.3s ease;
+            transition: 0.3s;
         }
 
         .dot.active {
@@ -304,56 +276,88 @@
             border-radius: 4px;
         }
 
-        /* Quick Actions */
-        .quick-actions {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 15px;
+        /* Events Section */
+        .events-section {
             padding: 20px;
             max-width: 500px;
             margin: 0 auto;
         }
 
-        .action-btn {
+        .section-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--gold);
+            margin-bottom: 15px;
             display: flex;
-            flex-direction: column;
             align-items: center;
-            gap: 8px;
-            padding: 20px;
-            background: var(--bg-card);
+            gap: 10px;
+        }
+
+        .event-card {
+            background: var(--card);
             border-radius: 15px;
-            border: 1px solid rgba(255, 215, 0, 0.1);
-            text-decoration: none;
-            color: var(--text-primary);
-            transition: all 0.3s ease;
+            padding: 15px;
+            margin-bottom: 12px;
+            border-right: 3px solid var(--gold);
         }
 
-        .action-btn:hover {
-            border-color: var(--gold);
-            transform: translateY(-3px);
-            box-shadow: 0 10px 30px rgba(255, 215, 0, 0.2);
+        .event-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
         }
 
-        .action-icon {
-            font-size: 32px;
-        }
-
-        .action-label {
+        .event-type {
+            padding: 4px 10px;
+            border-radius: 10px;
+            font-size: 11px;
             font-weight: 600;
         }
 
-        /* Bottom Navigation */
+        .type-trade {
+            background: rgba(0, 255, 136, 0.2);
+            color: var(--green);
+        }
+
+        .type-alert {
+            background: rgba(255, 215, 0, 0.2);
+            color: var(--gold);
+        }
+
+        .type-news {
+            background: rgba(79, 172, 254, 0.2);
+            color: #4facfe;
+        }
+
+        .event-time {
+            font-size: 11px;
+            opacity: 0.6;
+        }
+
+        .event-content {
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .event-bot {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 10px;
+            font-size: 13px;
+            opacity: 0.8;
+        }
+
         .bottom-nav {
             position: fixed;
             bottom: 0;
             left: 0;
             right: 0;
             background: rgba(10, 10, 26, 0.98);
-            backdrop-filter: blur(20px);
             border-top: 1px solid rgba(255, 215, 0, 0.1);
             display: flex;
             justify-content: space-around;
-            align-items: center;
             padding: 10px 0;
             z-index: 1000;
         }
@@ -364,366 +368,186 @@
             align-items: center;
             gap: 4px;
             text-decoration: none;
-            color: var(--text-secondary);
+            color: rgba(255, 255, 255, 0.7);
             font-size: 11px;
-            padding: 8px 12px;
-            border-radius: 10px;
-            transition: all 0.3s ease;
         }
 
-        .nav-item:hover {
-            color: var(--gold);
-        }
-
+        .nav-item:hover,
         .nav-item.active {
             color: var(--gold);
         }
 
         .nav-item.center {
-            background: linear-gradient(135deg, var(--gold), var(--gold-light));
+            background: linear-gradient(135deg, var(--gold), #ffed4a);
             color: #000;
             padding: 12px 20px;
             border-radius: 15px;
             margin-top: -20px;
-            box-shadow: 0 5px 20px rgba(255, 215, 0, 0.3);
         }
 
         .nav-icon {
             font-size: 20px;
         }
-
-        .nav-item.center .nav-icon {
-            font-size: 24px;
-        }
-
-        /* Animations */
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(20px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        .carousel-slide {
-            animation: fadeIn 0.5s ease;
-        }
-
-        /* Loading */
-        .loading {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            height: 300px;
-            gap: 15px;
-        }
-
-        .spinner {
-            width: 50px;
-            height: 50px;
-            border: 3px solid rgba(255, 215, 0, 0.1);
-            border-top-color: var(--gold);
-            border-radius: 50%;
-            animation: spin 1s linear infinite;
-        }
-
-        @keyframes spin {
-            to { transform: rotate(360deg); }
-        }
     </style>
 </head>
+
 <body>
-    <!-- Header -->
     <header class="header">
-        <div class="header-content">
-            <div class="logo">
-                <span class="logo-icon">🤖</span>
-                <span class="logo-text">روبوتات التداول</span>
-            </div>
-            <div class="live-badge">
-                <span class="live-dot"></span>
-                <span>بث مباشر</span>
-            </div>
+        <div class="logo">
+            <span class="logo-icon">🤖</span>
+            <span class="logo-text">روبوتات التداول</span>
+        </div>
+        <div class="live-badge">
+            <span class="live-dot"></span>
+            <span>بث مباشر</span>
         </div>
     </header>
 
-    <!-- Carousel -->
     <div class="carousel-container">
-        <div class="carousel" id="carousel">
-            <!-- Slides will be dynamically inserted -->
-            <div class="carousel-slide loading">
-                <div class="spinner"></div>
-                <span>جاري التحميل...</span>
-            </div>
+        <div class="carousel-wrapper">
+            <div class="carousel" id="carousel"></div>
         </div>
-        <div class="carousel-dots" id="carouselDots"></div>
+        <div class="carousel-dots" id="dots"></div>
     </div>
 
-    <!-- Quick Actions -->
-    <div class="quick-actions">
-        <a href="/robots" class="action-btn">
-            <span class="action-icon">🤖</span>
-            <span class="action-label">الروبوتات</span>
-        </a>
-        <a href="/portfolio" class="action-btn">
-            <span class="action-icon">💼</span>
-            <span class="action-label">محفظتي</span>
-        </a>
-        <a href="/trades" class="action-btn">
-            <span class="action-icon">📊</span>
-            <span class="action-label">الصفقات</span>
-        </a>
-        <a href="/reporter" class="action-btn">
-            <span class="action-icon">📰</span>
-            <span class="action-label">الأخبار</span>
-        </a>
+    <div class="events-section">
+        <h3 class="section-title">⚡ الأحداث الجديدة</h3>
+        <div id="events"></div>
     </div>
 
-    <!-- Bottom Navigation -->
     <nav class="bottom-nav">
-        <a href="/trades" class="nav-item">
-            <span class="nav-icon">📋</span>
-            <span>الصفقات</span>
-        </a>
-        <a href="/portfolio" class="nav-item">
-            <span class="nav-icon">💼</span>
-            <span>المحفظة</span>
-        </a>
-        <a href="/robots" class="nav-item center">
-            <span class="nav-icon">🤖</span>
-            <span>الروبوتات</span>
-        </a>
-        <a href="/reporter" class="nav-item">
-            <span class="nav-icon">📰</span>
-            <span>الراصد</span>
-        </a>
-        <a href="/more" class="nav-item">
-            <span class="nav-icon">⚙️</span>
-            <span>المزيد</span>
-        </a>
+        <a href="/trades" class="nav-item"><span class="nav-icon">📋</span><span>الصفقات</span></a>
+        <a href="/portfolio" class="nav-item"><span class="nav-icon">💼</span><span>المحفظة</span></a>
+        <a href="/robots" class="nav-item center"><span class="nav-icon">🤖</span><span>الروبوتات</span></a>
+        <a href="/reporter" class="nav-item"><span class="nav-icon">🎙️</span><span>الراصد</span></a>
+        <a href="/more" class="nav-item"><span class="nav-icon">⚙️</span><span>المزيد</span></a>
     </nav>
 
     <script>
-        // Data
-        let robotsData = [];
-        let tradesData = [];
-        let statusData = {};
+        const emojis = { hunter: '🎯', analyst: '💭', lightning: '⚡', sniper: '🔫', mastermind: '🧠', brave: '🦁', guardian: '🛡️', wave: '🌊', striker: '💪', jewel: '💎' };
+        const names = { hunter: 'رائد', analyst: 'وجدان', lightning: 'بيان', sniper: 'ذيب', mastermind: 'ثامر', brave: 'جسور', guardian: 'رزين', wave: 'صامل', striker: 'حازم', jewel: 'جوهرة' };
+
         let currentSlide = 0;
-        const totalSlides = 6;
+        let totalSlides = 0;
+        let autoSlideTimer = null;
 
-        // Robot Emojis
-        const robotEmojis = {
-            'hunter': '🎯', 'analyst': '💭', 'lightning': '⚡',
-            'sniper': '🔫', 'mastermind': '🧠', 'brave': '🦁',
-            'guardian': '🛡️', 'wave': '🌊', 'striker': '💪', 'jewel': '💎'
-        };
+        async function load() {
+            const [robotsRes, tradesRes, statusRes] = await Promise.all([
+                fetch('/api/robots').then(r => r.json()),
+                fetch('/api/trades').then(r => r.json()),
+                fetch('/api/status').then(r => r.json())
+            ]);
 
-        // Fetch Data
-        async function fetchData() {
-            try {
-                const [robotsRes, tradesRes, statusRes] = await Promise.all([
-                    fetch('/api/robots'),
-                    fetch('/api/trades'),
-                    fetch('/api/status')
-                ]);
-
-                const robotsJson = await robotsRes.json();
-                const tradesJson = await tradesRes.json();
-                const statusJson = await statusRes.json();
-
-                robotsData = robotsJson.robots || [];
-                tradesData = tradesJson.trades || [];
-                statusData = statusJson;
-
-                renderSlides();
-            } catch (error) {
-                console.error('Error fetching data:', error);
-            }
+            renderCarousel(robotsRes.robots || [], tradesRes.trades || [], statusRes);
+            renderEvents(tradesRes.trades || []);
         }
 
-        // Render Slides
-        function renderSlides() {
+        function renderCarousel(robots, trades, status) {
             const carousel = document.getElementById('carousel');
-            const dots = document.getElementById('carouselDots');
+            const dotsEl = document.getElementById('dots');
 
-            let slidesHTML = '';
-            let dotsHTML = '';
+            let slides = [];
 
             // Slide 1: Leaderboard
-            slidesHTML += createLeaderboardSlide();
+            const top5 = status.top_bots || [];
+            let leaderHTML = top5.map((bot, i) => {
+                const rankClass = i < 3 ? `rank-${i + 1}` : 'rank-other';
+                const emoji = emojis[bot.bot_id] || '🤖';
+                return `<div class="leaderboard-item">
+                    <div class="leader-info">
+                        <span class="leader-rank ${rankClass}">${i + 1}</span>
+                        <span>${emoji} ${bot.name}</span>
+                    </div>
+                    <span class="points-value">${bot.points || 0} نقطة</span>
+                </div>`;
+            }).join('');
+
+            slides.push(`<div class="carousel-slide">
+                <div class="slide-header"><h2 class="slide-title">🏆 المتصدرين</h2></div>
+                ${leaderHTML}
+            </div>`);
 
             // Slide 2: Latest Trade
-            slidesHTML += createLatestTradeSlide();
-
-            // Slide 3: Stats
-            slidesHTML += createStatsSlide();
-
-            // Slide 4-6: Top Robots
-            for (let i = 0; i < 3; i++) {
-                if (robotsData[i]) {
-                    slidesHTML += createRobotSlide(robotsData[i]);
-                }
-            }
-
-            // Dots
-            for (let i = 0; i < totalSlides; i++) {
-                dotsHTML += `<div class="dot ${i === 0 ? 'active' : ''}" onclick="goToSlide(${i})"></div>`;
-            }
-
-            carousel.innerHTML = slidesHTML;
-            dots.innerHTML = dotsHTML;
-        }
-
-        function createLeaderboardSlide() {
-            const top5 = statusData.top_bots || [];
-            let items = '';
-
-            top5.forEach((bot, idx) => {
-                const rankClass = idx < 3 ? `rank-${idx + 1}` : 'rank-other';
-                const emoji = robotEmojis[bot.bot_id] || '🤖';
-                items += `
-                    <li class="leaderboard-item">
-                        <div class="leader-info">
-                            <span class="leader-rank ${rankClass}">${idx + 1}</span>
-                            <div>
-                                <div class="leader-name">${emoji} ${bot.name}</div>
-                            </div>
-                        </div>
-                        <div class="leader-points">
-                            <div class="points-value">${bot.points || 0} نقطة</div>
-                        </div>
-                    </li>
-                `;
-            });
-
-            return `
-                <div class="carousel-slide">
-                    <div class="slide-header">
-                        <h2 class="slide-title">🏆 المتصدرين</h2>
-                        <p class="slide-subtitle">أفضل 5 روبوتات في المسابقة</p>
-                    </div>
-                    <ul class="leaderboard-list">${items}</ul>
-                </div>
-            `;
-        }
-
-        function createLatestTradeSlide() {
-            if (tradesData.length === 0) {
-                return `
-                    <div class="carousel-slide">
-                        <div class="slide-header">
-                            <h2 class="slide-title">📊 آخر صفقة</h2>
-                        </div>
-                        <div class="trade-card">
-                            <p>لا توجد صفقات بعد</p>
-                        </div>
-                    </div>
-                `;
-            }
-
-            const trade = tradesData[0];
-            const emoji = robotEmojis[trade.bot_id] || '🤖';
-            const actionClass = trade.action === 'buy' ? 'action-buy' : 'action-sell';
-            const actionText = trade.action === 'buy' ? 'شراء' : 'بيع';
-
-            return `
-                <div class="carousel-slide">
-                    <div class="slide-header">
-                        <h2 class="slide-title">📊 آخر صفقة معتمدة</h2>
-                    </div>
+            if (trades.length > 0) {
+                const t = trades[0];
+                const emoji = emojis[t.bot_id] || '🤖';
+                const actionClass = t.action === 'buy' ? 'action-buy' : 'action-sell';
+                const actionText = t.action === 'buy' ? 'شراء' : 'بيع';
+                slides.push(`<div class="carousel-slide">
+                    <div class="slide-header"><h2 class="slide-title">📊 آخر صفقة</h2></div>
                     <div class="trade-card">
                         <div class="trade-bot">${emoji}</div>
                         <div class="trade-action ${actionClass}">${actionText}</div>
-                        <div class="trade-symbol">${trade.symbol}</div>
-                        <div class="trade-price">${trade.price?.toFixed(2)} ر.س</div>
-                        <div class="trade-reason">${trade.reason}</div>
+                        <div class="trade-symbol">${t.symbol}</div>
+                        <div class="trade-price">${t.price?.toFixed(2)} ر.س</div>
                     </div>
-                </div>
-            `;
-        }
+                </div>`);
+            }
 
-        function createStatsSlide() {
-            const challenge = statusData.challenge || {};
-            return `
-                <div class="carousel-slide">
+            // Slide 3: Stats
+            const ch = status.challenge || {};
+            slides.push(`<div class="carousel-slide">
+                <div class="slide-header"><h2 class="slide-title">📈 الإحصائيات</h2></div>
+                <div class="stats-grid">
+                    <div class="stat-card"><div class="stat-icon">🤖</div><div class="stat-value">${ch.total_bots || 10}</div><div class="stat-label">روبوت</div></div>
+                    <div class="stat-card"><div class="stat-icon">📊</div><div class="stat-value">${status.total_trades || 0}</div><div class="stat-label">صفقة</div></div>
+                    <div class="stat-card"><div class="stat-icon">⏰</div><div class="stat-value">${ch.days_remaining || 0}</div><div class="stat-label">يوم متبقي</div></div>
+                    <div class="stat-card"><div class="stat-icon">🎯</div><div class="stat-value">${ch.hours_remaining || 0}</div><div class="stat-label">ساعة</div></div>
+                </div>
+            </div>`);
+
+            // Robot slides
+            robots.slice(0, 3).forEach(r => {
+                const emoji = emojis[r.bot_id] || '🤖';
+                slides.push(`<div class="carousel-slide">
                     <div class="slide-header">
-                        <h2 class="slide-title">📈 إحصائيات التحدي</h2>
-                        <p class="slide-subtitle">${challenge.name || 'تحدي الأسبوع'}</p>
+                        <h2 class="slide-title">${emoji} ${r.name}</h2>
+                        <p class="slide-subtitle">${r.human_name}</p>
                     </div>
                     <div class="stats-grid">
-                        <div class="stat-card">
-                            <div class="stat-icon">🤖</div>
-                            <div class="stat-value">${challenge.total_bots || 10}</div>
-                            <div class="stat-label">روبوت نشط</div>
-                        </div>
-                        <div class="stat-card">
-                            <div class="stat-icon">📊</div>
-                            <div class="stat-value">${statusData.total_trades || 0}</div>
-                            <div class="stat-label">صفقة معتمدة</div>
-                        </div>
-                        <div class="stat-card">
-                            <div class="stat-icon">⏰</div>
-                            <div class="stat-value">${challenge.days_remaining || 0}</div>
-                            <div class="stat-label">يوم متبقي</div>
-                        </div>
-                        <div class="stat-card">
-                            <div class="stat-icon">🎯</div>
-                            <div class="stat-value">${challenge.hours_remaining || 0}</div>
-                            <div class="stat-label">ساعة</div>
-                        </div>
+                        <div class="stat-card"><div class="stat-icon">📊</div><div class="stat-value">${r.total_trades || 0}</div><div class="stat-label">صفقات</div></div>
+                        <div class="stat-card"><div class="stat-icon">🎯</div><div class="stat-value">${r.win_rate || 0}%</div><div class="stat-label">نجاح</div></div>
+                        <div class="stat-card"><div class="stat-icon">💰</div><div class="stat-value">${(r.current_balance || 100000).toLocaleString()}</div><div class="stat-label">الرصيد</div></div>
+                        <div class="stat-card"><div class="stat-icon">📈</div><div class="stat-value ${r.pnl_percent >= 0 ? '' : 'style="color:var(--red)"'}">${r.pnl_percent >= 0 ? '+' : ''}${r.pnl_percent || 0}%</div><div class="stat-label">الأداء</div></div>
                     </div>
-                </div>
-            `;
+                </div>`);
+            });
+
+            totalSlides = slides.length;
+            carousel.innerHTML = slides.join('');
+            dotsEl.innerHTML = slides.map((_, i) => `<div class="dot ${i === 0 ? 'active' : ''}" onclick="goToSlide(${i})"></div>`).join('');
+
+            startAutoSlide();
         }
 
-        function createRobotSlide(robot) {
-            const emoji = robotEmojis[robot.id] || robotEmojis[robot.bot_id] || '🤖';
-            return `
-                <div class="carousel-slide">
-                    <div class="slide-header">
-                        <h2 class="slide-title">${emoji} ${robot.name}</h2>
-                        <p class="slide-subtitle">${robot.human_name}</p>
+        function renderEvents(trades) {
+            const events = trades.slice(0, 5).map(t => {
+                const emoji = emojis[t.bot_id] || '🤖';
+                const name = names[t.bot_id] || t.bot_name;
+                const actionText = t.action === 'buy' ? 'شراء' : 'بيع';
+                return `<div class="event-card">
+                    <div class="event-header">
+                        <span class="event-type type-trade">صفقة جديدة</span>
+                        <span class="event-time">منذ لحظات</span>
                     </div>
-                    <div class="stats-grid">
-                        <div class="stat-card">
-                            <div class="stat-icon">📊</div>
-                            <div class="stat-value">${robot.total_trades || 0}</div>
-                            <div class="stat-label">صفقات</div>
-                        </div>
-                        <div class="stat-card">
-                            <div class="stat-icon">🎯</div>
-                            <div class="stat-value">${robot.win_rate || 0}%</div>
-                            <div class="stat-label">نسبة النجاح</div>
-                        </div>
-                        <div class="stat-card">
-                            <div class="stat-icon">💰</div>
-                            <div class="stat-value">${robot.total_pnl?.toFixed(0) || 0}</div>
-                            <div class="stat-label">إجمالي الربح</div>
-                        </div>
-                        <div class="stat-card">
-                            <div class="stat-icon">⚡</div>
-                            <div class="stat-value">${robot.risk === 'high' ? 'عالي' : robot.risk === 'low' ? 'منخفض' : 'متوسط'}</div>
-                            <div class="stat-label">مستوى المخاطرة</div>
-                        </div>
-                    </div>
-                    <p style="text-align: center; margin-top: 15px; color: var(--text-secondary); font-size: 13px;">
-                        ${robot.strategy_title}
-                    </p>
-                </div>
-            `;
+                    <div class="event-content">${emoji} <strong>${name}</strong> نفذ ${actionText} على <strong>${t.symbol}</strong> بسعر ${t.price?.toFixed(2)} ر.س</div>
+                    <div class="event-bot">${t.reason}</div>
+                </div>`;
+            }).join('') || '<p style="text-align:center;opacity:0.6">لا توجد أحداث جديدة</p>';
+
+            document.getElementById('events').innerHTML = events;
         }
 
-        // Carousel Navigation
         function goToSlide(index) {
             currentSlide = index;
             updateCarousel();
+            resetAutoSlide();
         }
 
         function updateCarousel() {
             const carousel = document.getElementById('carousel');
             carousel.style.transform = `translateX(${currentSlide * 100}%)`;
-
-            document.querySelectorAll('.dot').forEach((dot, idx) => {
-                dot.classList.toggle('active', idx === currentSlide);
-            });
+            document.querySelectorAll('.dot').forEach((d, i) => d.classList.toggle('active', i === currentSlide));
         }
 
         function nextSlide() {
@@ -731,14 +555,18 @@
             updateCarousel();
         }
 
-        // Auto-advance carousel
-        setInterval(nextSlide, 5000);
+        function startAutoSlide() {
+            if (autoSlideTimer) clearInterval(autoSlideTimer);
+            autoSlideTimer = setInterval(nextSlide, 5000);
+        }
 
-        // Auto-refresh data
-        setInterval(fetchData, 10000);
+        function resetAutoSlide() {
+            startAutoSlide();
+        }
 
-        // Initial load
-        fetchData();
+        load();
+        setInterval(load, 15000);
     </script>
 </body>
+
 </html>

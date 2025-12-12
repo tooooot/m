@@ -65,7 +65,7 @@
             border-radius: 20px;
             padding: 25px;
             text-align: center;
-            margin-bottom: 20px;
+            margin-bottom: 15px;
         }
 
         .trade-emoji {
@@ -102,14 +102,6 @@
             margin: 10px 0;
         }
 
-        .trade-reason {
-            background: rgba(255, 255, 255, 0.03);
-            padding: 15px;
-            border-radius: 12px;
-            margin-top: 15px;
-            font-size: 14px;
-        }
-
         .section {
             background: var(--card);
             border-radius: 20px;
@@ -127,36 +119,47 @@
             gap: 10px;
         }
 
-        .market-data {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 10px;
+        .chart-container {
+            height: 350px;
+            border-radius: 15px;
+            overflow: hidden;
+            background: #131722;
         }
 
-        .data-item {
-            background: rgba(255, 255, 255, 0.03);
-            border-radius: 12px;
+        .data-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
             padding: 12px;
-            text-align: center;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 10px;
+            margin-bottom: 8px;
         }
 
         .data-label {
-            font-size: 11px;
-            opacity: 0.7;
+            font-size: 13px;
+            opacity: 0.8;
         }
 
         .data-value {
-            font-size: 18px;
             font-weight: 700;
-            margin-top: 5px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
         }
 
-        .positive {
-            color: var(--green);
+        .verify-link {
+            background: rgba(79, 172, 254, 0.2);
+            color: var(--blue);
+            padding: 4px 10px;
+            border-radius: 8px;
+            font-size: 11px;
+            text-decoration: none;
+            white-space: nowrap;
         }
 
-        .negative {
-            color: var(--red);
+        .verify-link:hover {
+            background: rgba(79, 172, 254, 0.4);
         }
 
         .indicator {
@@ -170,7 +173,6 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 8px;
         }
 
         .indicator-name {
@@ -198,10 +200,6 @@
         .indicator-detail {
             font-size: 12px;
             opacity: 0.8;
-        }
-
-        .check-list {
-            list-style: none;
         }
 
         .check-item {
@@ -242,19 +240,14 @@
         .check-name {
             font-weight: 700;
             margin-bottom: 5px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
         }
 
         .check-details {
             font-size: 13px;
             opacity: 0.8;
-        }
-
-        .check-evidence {
-            font-size: 12px;
-            background: rgba(255, 255, 255, 0.03);
-            padding: 10px;
-            border-radius: 8px;
-            margin-top: 8px;
         }
 
         .verdict-card {
@@ -288,6 +281,30 @@
             white-space: pre-line;
             font-size: 13px;
             line-height: 1.8;
+        }
+
+        .external-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            margin-top: 15px;
+        }
+
+        .ext-link {
+            background: rgba(79, 172, 254, 0.2);
+            color: var(--blue);
+            padding: 8px 15px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .ext-link:hover {
+            background: rgba(79, 172, 254, 0.4);
         }
 
         .bottom-nav {
@@ -344,9 +361,20 @@
         <a href="/news" class="nav-item"><span class="nav-icon">📰</span><span>الأخبار</span></a>
         <a href="/more" class="nav-item"><span class="nav-icon">⚙️</span><span>المزيد</span></a>
     </nav>
+    <script src="https://s3.tradingview.com/tv.js"></script>
     <script>
         const emojis = { hunter: '🎯', analyst: '💭', lightning: '⚡', sniper: '🔫', mastermind: '🧠', brave: '🦁', guardian: '🛡️', wave: '🌊', striker: '💪', jewel: '💎' };
         const tradeId = {{ trade_id }};
+
+        function getVerifyLinks(symbol) {
+            const code = symbol.replace('.SR', '');
+            return {
+                yahoo: `https://finance.yahoo.com/quote/${symbol}`,
+                investing: `https://sa.investing.com/equities/${code}`,
+                tradingview: `https://www.tradingview.com/chart/?symbol=TADAWUL:${code}`,
+                argaam: `https://www.argaam.com/ar/company/companyoverview/marketid/3/companyid/${code}`
+            };
+        }
 
         async function load() {
             const res = await fetch(`/api/trade/${tradeId}`);
@@ -363,43 +391,8 @@
             const checks = report.checks || [];
             const snapshot = report.market_snapshot || {};
             const tech = report.technical_analysis || {};
-
-            let checksHTML = checks.map(c => {
-                const iconClass = c.passed ? 'check-pass' : 'check-fail';
-                const icon = c.passed ? '✓' : '✗';
-                const evidence = c.evidence ? Object.entries(c.evidence).map(([k, v]) => `<strong>${k}:</strong> ${typeof v === 'object' ? JSON.stringify(v) : v}`).join('<br>') : '';
-                return `<li class="check-item">
-                    <span class="check-icon ${iconClass}">${icon}</span>
-                    <div class="check-content">
-                        <div class="check-name">${c.name}</div>
-                        <div class="check-details">${c.details || ''}</div>
-                        ${evidence ? `<div class="check-evidence">${evidence}</div>` : ''}
-                    </div>
-                </li>`;
-            }).join('');
-
-            let techHTML = '';
-            if (tech.rsi) {
-                const rsiPercent = tech.rsi.value;
-                const rsiColor = rsiPercent < 30 ? 'var(--green)' : rsiPercent > 70 ? 'var(--red)' : 'var(--gold)';
-                techHTML += `<div class="indicator">
-                    <div class="indicator-header"><span class="indicator-name">RSI</span><span class="indicator-value" style="color:${rsiColor}">${rsiPercent?.toFixed(1)}</span></div>
-                    <div class="indicator-bar"><div class="indicator-fill" style="width:${rsiPercent}%; background:${rsiColor}"></div></div>
-                    <div class="indicator-detail">${tech.rsi.interpretation || ''}</div>
-                </div>`;
-            }
-            if (tech.macd) {
-                techHTML += `<div class="indicator">
-                    <div class="indicator-header"><span class="indicator-name">MACD</span><span class="indicator-value">${tech.macd.value?.toFixed(4)}</span></div>
-                    <div class="indicator-detail">${tech.macd.interpretation || ''}</div>
-                </div>`;
-            }
-            if (tech.bollinger) {
-                techHTML += `<div class="indicator">
-                    <div class="indicator-header"><span class="indicator-name">بولنجر</span><span class="indicator-value">${tech.bollinger.position}</span></div>
-                    <div class="indicator-detail">العلوي: ${tech.bollinger.upper?.toFixed(2)} | السفلي: ${tech.bollinger.lower?.toFixed(2)}<br>الإشارة: ${tech.bollinger.signal}</div>
-                </div>`;
-            }
+            const links = getVerifyLinks(trade.symbol);
+            const tvSymbol = 'TADAWUL:' + trade.symbol.replace('.SR', '');
 
             const verdictClass = report.verdict === 'APPROVED' ? 'verdict-approved' : 'verdict-rejected';
             const verdictIcon = report.verdict === 'APPROVED' ? '✅' : '❌';
@@ -410,29 +403,56 @@
                     <div class="trade-action ${actionClass}">${actionText}</div>
                     <div class="trade-symbol">${trade.symbol}</div>
                     <div class="trade-price">${trade.price?.toFixed(2)} ر.س</div>
-                    <div class="trade-reason"><strong>السبب:</strong> ${trade.reason}</div>
-                </div>
-                
-                <div class="section">
-                    <h3 class="section-title">📊 لقطة السوق الحقيقية</h3>
-                    <div class="market-data">
-                        <div class="data-item"><div class="data-label">السعر</div><div class="data-value">${snapshot.price?.toFixed(2) || '--'}</div></div>
-                        <div class="data-item"><div class="data-label">التغير</div><div class="data-value ${snapshot.change >= 0 ? 'positive' : 'negative'}">${snapshot.change?.toFixed(2) || '--'}%</div></div>
-                        <div class="data-item"><div class="data-label">الحجم</div><div class="data-value">${snapshot.volume?.toLocaleString() || '--'}</div></div>
-                        <div class="data-item"><div class="data-label">الأعلى</div><div class="data-value">${snapshot.high?.toFixed(2) || '--'}</div></div>
-                        <div class="data-item"><div class="data-label">الأدنى</div><div class="data-value">${snapshot.low?.toFixed(2) || '--'}</div></div>
-                        <div class="data-item"><div class="data-label">الوقت</div><div class="data-value" style="font-size:12px">${snapshot.captured_at || '--'}</div></div>
+                    <div class="external-links">
+                        <a href="${links.yahoo}" target="_blank" class="ext-link">🔗 Yahoo Finance</a>
+                        <a href="${links.tradingview}" target="_blank" class="ext-link">📈 TradingView</a>
+                        <a href="${links.argaam}" target="_blank" class="ext-link">📊 أرقام</a>
                     </div>
                 </div>
                 
                 <div class="section">
-                    <h3 class="section-title">📈 التحليل الفني</h3>
-                    ${techHTML || '<p style="opacity:0.7">لا توجد بيانات فنية</p>'}
+                    <h3 class="section-title">📈 الرسم البياني المباشر</h3>
+                    <div class="chart-container" id="tvChart"></div>
+                </div>
+                
+                <div class="section">
+                    <h3 class="section-title">📊 بيانات السوق الحقيقية <a href="${links.yahoo}" target="_blank" class="verify-link">تحقق ↗</a></h3>
+                    <div class="data-row">
+                        <span class="data-label">السعر الحالي</span>
+                        <span class="data-value">${snapshot.price?.toFixed(2) || '--'} ر.س <a href="${links.investing}" target="_blank" class="verify-link">تحقق</a></span>
+                    </div>
+                    <div class="data-row">
+                        <span class="data-label">نسبة التغير</span>
+                        <span class="data-value" style="color:${snapshot.change >= 0 ? 'var(--green)' : 'var(--red)'}">${snapshot.change?.toFixed(2) || '--'}%</span>
+                    </div>
+                    <div class="data-row">
+                        <span class="data-label">حجم التداول</span>
+                        <span class="data-value">${snapshot.volume?.toLocaleString() || '--'} <a href="${links.argaam}" target="_blank" class="verify-link">تحقق</a></span>
+                    </div>
+                    <div class="data-row">
+                        <span class="data-label">أعلى سعر</span>
+                        <span class="data-value">${snapshot.high?.toFixed(2) || '--'}</span>
+                    </div>
+                    <div class="data-row">
+                        <span class="data-label">أدنى سعر</span>
+                        <span class="data-value">${snapshot.low?.toFixed(2) || '--'}</span>
+                    </div>
+                    <div class="data-row">
+                        <span class="data-label">وقت الالتقاط</span>
+                        <span class="data-value">${snapshot.captured_at || '--'}</span>
+                    </div>
+                </div>
+                
+                <div class="section">
+                    <h3 class="section-title">📈 التحليل الفني <a href="${links.tradingview}" target="_blank" class="verify-link">TradingView ↗</a></h3>
+                    ${renderIndicator('RSI', tech.rsi, links)}
+                    ${renderIndicator('MACD', tech.macd, links)}
+                    ${renderIndicator('بولنجر', tech.bollinger, links)}
                 </div>
                 
                 <div class="section">
                     <h3 class="section-title">🔍 فحوصات المحقق كونان</h3>
-                    <ul class="check-list">${checksHTML || '<li>لا توجد فحوصات</li>'}</ul>
+                    ${checks.map(c => renderCheck(c, links)).join('')}
                 </div>
                 
                 <div class="section verdict-card">
@@ -441,7 +461,69 @@
                     <div class="evidence-summary">${report.evidence_summary || report.message || ''}</div>
                 </div>
             `;
+
+            // Create TradingView Chart
+            setTimeout(() => {
+                new TradingView.widget({
+                    width: "100%",
+                    height: 350,
+                    symbol: tvSymbol,
+                    interval: "60",
+                    timezone: "Asia/Riyadh",
+                    theme: "dark",
+                    style: "1",
+                    locale: "ar_AE",
+                    toolbar_bg: "#131722",
+                    enable_publishing: false,
+                    hide_top_toolbar: false,
+                    save_image: false,
+                    container_id: "tvChart"
+                });
+            }, 100);
         }
+
+        function renderIndicator(name, data, links) {
+            if (!data) return '';
+            let value = '--';
+            let detail = '';
+            let barWidth = 50;
+            let barColor = 'var(--gold)';
+
+            if (name === 'RSI' && data.value !== undefined) {
+                value = data.value.toFixed(1);
+                detail = data.interpretation || '';
+                barWidth = data.value;
+                barColor = data.value < 30 ? 'var(--green)' : data.value > 70 ? 'var(--red)' : 'var(--gold)';
+            } else if (name === 'MACD' && data.value !== undefined) {
+                value = data.value.toFixed(4);
+                detail = data.interpretation || '';
+            } else if (name === 'بولنجر') {
+                value = data.position || '--';
+                detail = `العلوي: ${data.upper?.toFixed(2) || '--'} | السفلي: ${data.lower?.toFixed(2) || '--'}`;
+            }
+
+            return `<div class="indicator">
+                <div class="indicator-header">
+                    <span class="indicator-name">${name} <a href="${links.tradingview}" target="_blank" class="verify-link">تحقق</a></span>
+                    <span class="indicator-value" style="color:${barColor}">${value}</span>
+                </div>
+                ${name === 'RSI' ? `<div class="indicator-bar"><div class="indicator-fill" style="width:${barWidth}%;background:${barColor}"></div></div>` : ''}
+                <div class="indicator-detail">${detail}</div>
+            </div>`;
+        }
+
+        function renderCheck(check, links) {
+            const iconClass = check.passed ? 'check-pass' : 'check-fail';
+            const icon = check.passed ? '✓' : '✗';
+            return `<div class="check-item">
+                <span class="check-icon ${iconClass}">${icon}</span>
+                <div class="check-content">
+                    <div class="check-name">${check.name} <a href="${links.yahoo}" target="_blank" class="verify-link">تحقق</a></div>
+                    <div class="check-details">${check.details || ''}</div>
+                </div>
+            </div>`;
+        }
+
         load();
     </script>
 </body>

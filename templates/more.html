@@ -3,20 +3,16 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>⚙️ المزيد</title>
     <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
     <style>
         :root {
-            --bg-primary: #0a0a1a;
-            --bg-secondary: #1a1432;
-            --bg-card: rgba(30, 30, 60, 0.5);
+            --bg: #0a0a1a;
+            --card: rgba(30, 30, 60, 0.5);
             --gold: #ffd700;
-            --gold-light: #ffed4a;
             --green: #00ff88;
             --red: #ff6b6b;
-            --text-primary: #ffffff;
-            --text-secondary: rgba(255, 255, 255, 0.7);
         }
 
         * {
@@ -27,25 +23,22 @@
 
         body {
             font-family: 'Tajawal', sans-serif;
-            background: linear-gradient(135deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
-            color: var(--text-primary);
+            background: linear-gradient(135deg, #0a0a1a, #1a1432);
+            color: #fff;
             min-height: 100vh;
             padding-bottom: 80px;
         }
 
         .header {
             background: rgba(10, 10, 26, 0.95);
-            backdrop-filter: blur(20px);
             padding: 15px 20px;
             position: sticky;
             top: 0;
             z-index: 100;
-            border-bottom: 1px solid rgba(255, 215, 0, 0.1);
         }
 
-        .page-title {
+        .header h1 {
             font-size: 20px;
-            font-weight: 700;
             color: var(--gold);
         }
 
@@ -56,12 +49,11 @@
         }
 
         .app-info {
-            background: var(--bg-card);
+            background: var(--card);
             border-radius: 20px;
             padding: 30px;
             text-align: center;
             margin-bottom: 25px;
-            border: 1px solid rgba(255, 215, 0, 0.1);
         }
 
         .app-logo {
@@ -72,15 +64,14 @@
         .app-name {
             font-size: 24px;
             font-weight: 800;
-            background: linear-gradient(135deg, var(--gold), var(--gold-light));
+            background: linear-gradient(135deg, var(--gold), #ffed4a);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
-            margin-bottom: 5px;
         }
 
         .app-version {
             font-size: 12px;
-            color: var(--text-secondary);
+            opacity: 0.6;
         }
 
         .menu-section {
@@ -96,10 +87,9 @@
         }
 
         .menu-list {
-            background: var(--bg-card);
+            background: var(--card);
             border-radius: 15px;
             overflow: hidden;
-            border: 1px solid rgba(255, 215, 0, 0.1);
         }
 
         .menu-item {
@@ -109,7 +99,9 @@
             padding: 15px 20px;
             border-bottom: 1px solid rgba(255, 255, 255, 0.05);
             cursor: pointer;
-            transition: all 0.3s ease;
+            transition: 0.3s;
+            text-decoration: none;
+            color: #fff;
         }
 
         .menu-item:last-child {
@@ -120,7 +112,7 @@
             background: rgba(255, 215, 0, 0.05);
         }
 
-        .menu-item-content {
+        .menu-content {
             display: flex;
             align-items: center;
             gap: 15px;
@@ -135,7 +127,7 @@
         }
 
         .menu-arrow {
-            color: var(--text-secondary);
+            opacity: 0.5;
         }
 
         .stats-grid {
@@ -146,11 +138,10 @@
         }
 
         .stat-card {
-            background: var(--bg-card);
+            background: var(--card);
             border-radius: 15px;
             padding: 20px;
             text-align: center;
-            border: 1px solid rgba(255, 215, 0, 0.1);
         }
 
         .stat-icon {
@@ -166,28 +157,25 @@
 
         .stat-label {
             font-size: 12px;
-            color: var(--text-secondary);
+            opacity: 0.7;
         }
 
         .footer-text {
             text-align: center;
-            color: var(--text-secondary);
+            opacity: 0.5;
             font-size: 12px;
             margin-top: 30px;
         }
 
-        /* Bottom Nav */
         .bottom-nav {
             position: fixed;
             bottom: 0;
             left: 0;
             right: 0;
             background: rgba(10, 10, 26, 0.98);
-            backdrop-filter: blur(20px);
             border-top: 1px solid rgba(255, 215, 0, 0.1);
             display: flex;
             justify-content: space-around;
-            align-items: center;
             padding: 10px 0;
             z-index: 1000;
         }
@@ -198,11 +186,8 @@
             align-items: center;
             gap: 4px;
             text-decoration: none;
-            color: var(--text-secondary);
+            color: rgba(255, 255, 255, 0.7);
             font-size: 11px;
-            padding: 8px 12px;
-            border-radius: 10px;
-            transition: all 0.3s ease;
         }
 
         .nav-item:hover,
@@ -211,29 +196,23 @@
         }
 
         .nav-item.center {
-            background: linear-gradient(135deg, var(--gold), var(--gold-light));
+            background: linear-gradient(135deg, var(--gold), #ffed4a);
             color: #000;
             padding: 12px 20px;
             border-radius: 15px;
             margin-top: -20px;
-            box-shadow: 0 5px 20px rgba(255, 215, 0, 0.3);
         }
 
         .nav-icon {
             font-size: 20px;
-        }
-
-        .nav-item.center .nav-icon {
-            font-size: 24px;
         }
     </style>
 </head>
 
 <body>
     <header class="header">
-        <h1 class="page-title">⚙️ المزيد</h1>
+        <h1>⚙️ المزيد</h1>
     </header>
-
     <div class="content">
         <div class="app-info">
             <div class="app-logo">🤖</div>
@@ -241,7 +220,7 @@
             <div class="app-version">الإصدار 2.0.0</div>
         </div>
 
-        <div class="stats-grid" id="statsGrid">
+        <div class="stats-grid" id="stats">
             <div class="stat-card">
                 <div class="stat-icon">🤖</div>
                 <div class="stat-value" id="robotsCount">10</div>
@@ -255,102 +234,61 @@
         </div>
 
         <div class="menu-section">
-            <h3 class="section-title">الإعدادات</h3>
+            <h3 class="section-title">الصفحات</h3>
             <div class="menu-list">
-                <div class="menu-item" onclick="location.href='/broadcast'">
-                    <div class="menu-item-content">
-                        <span class="menu-icon">📺</span>
-                        <span class="menu-label">البث المباشر</span>
-                    </div>
+                <a href="/charts" class="menu-item">
+                    <div class="menu-content"><span class="menu-icon">📈</span><span class="menu-label">مركز
+                            الشارتات</span></div>
                     <span class="menu-arrow">←</span>
-                </div>
-                <div class="menu-item" onclick="location.href='/robots'">
-                    <div class="menu-item-content">
-                        <span class="menu-icon">🤖</span>
-                        <span class="menu-label">إدارة الروبوتات</span>
-                    </div>
+                </a>
+                <a href="/news" class="menu-item">
+                    <div class="menu-content"><span class="menu-icon">📰</span><span class="menu-label">مركز
+                            الأخبار</span></div>
                     <span class="menu-arrow">←</span>
-                </div>
-                <div class="menu-item" onclick="location.href='/portfolio'">
-                    <div class="menu-item-content">
-                        <span class="menu-icon">💼</span>
-                        <span class="menu-label">إعدادات المحفظة</span>
-                    </div>
+                </a>
+                <a href="/reporter" class="menu-item">
+                    <div class="menu-content"><span class="menu-icon">🎙️</span><span class="menu-label">الراصد
+                            الصحفي</span></div>
                     <span class="menu-arrow">←</span>
-                </div>
+                </a>
             </div>
         </div>
 
         <div class="menu-section">
-            <h3 class="section-title">حول التطبيق</h3>
+            <h3 class="section-title">الإعدادات</h3>
             <div class="menu-list">
-                <div class="menu-item">
-                    <div class="menu-item-content">
-                        <span class="menu-icon">📖</span>
-                        <span class="menu-label">دليل الاستخدام</span>
-                    </div>
+                <a href="/broadcast" class="menu-item">
+                    <div class="menu-content"><span class="menu-icon">📺</span><span class="menu-label">البث
+                            المباشر</span></div>
                     <span class="menu-arrow">←</span>
-                </div>
-                <div class="menu-item">
-                    <div class="menu-item-content">
-                        <span class="menu-icon">📧</span>
-                        <span class="menu-label">تواصل معنا</span>
-                    </div>
+                </a>
+                <a href="/robots" class="menu-item">
+                    <div class="menu-content"><span class="menu-icon">🤖</span><span class="menu-label">إدارة
+                            الروبوتات</span></div>
                     <span class="menu-arrow">←</span>
-                </div>
-                <div class="menu-item">
-                    <div class="menu-item-content">
-                        <span class="menu-icon">⭐</span>
-                        <span class="menu-label">قيّم التطبيق</span>
-                    </div>
+                </a>
+                <a href="/portfolio" class="menu-item">
+                    <div class="menu-content"><span class="menu-icon">💼</span><span class="menu-label">إعدادات
+                            المحفظة</span></div>
                     <span class="menu-arrow">←</span>
-                </div>
+                </a>
             </div>
         </div>
 
-        <p class="footer-text">
-            🤖 مسابقة روبوتات التداول الذكي<br>
-            جميع الحقوق محفوظة © 2024
-        </p>
+        <p class="footer-text">🤖 مسابقة روبوتات التداول الذكي<br>جميع الحقوق محفوظة © 2024</p>
     </div>
-
     <nav class="bottom-nav">
-        <a href="/trades" class="nav-item">
-            <span class="nav-icon">📋</span>
-            <span>الصفقات</span>
-        </a>
-        <a href="/portfolio" class="nav-item">
-            <span class="nav-icon">💼</span>
-            <span>المحفظة</span>
-        </a>
-        <a href="/robots" class="nav-item center">
-            <span class="nav-icon">🤖</span>
-            <span>الروبوتات</span>
-        </a>
-        <a href="/reporter" class="nav-item">
-            <span class="nav-icon">📰</span>
-            <span>الراصد</span>
-        </a>
-        <a href="/more" class="nav-item active">
-            <span class="nav-icon">⚙️</span>
-            <span>المزيد</span>
-        </a>
+        <a href="/trades" class="nav-item"><span class="nav-icon">📋</span><span>الصفقات</span></a>
+        <a href="/portfolio" class="nav-item"><span class="nav-icon">💼</span><span>المحفظة</span></a>
+        <a href="/robots" class="nav-item center"><span class="nav-icon">🤖</span><span>الروبوتات</span></a>
+        <a href="/reporter" class="nav-item"><span class="nav-icon">🎙️</span><span>الراصد</span></a>
+        <a href="/more" class="nav-item active"><span class="nav-icon">⚙️</span><span>المزيد</span></a>
     </nav>
-
     <script>
-        async function loadStats() {
-            try {
-                const res = await fetch('/api/status');
-                const data = await res.json();
-
-                document.getElementById('tradesCount').textContent = data.total_trades || 0;
-                document.getElementById('robotsCount').textContent = data.challenge?.total_bots || 10;
-            } catch (error) {
-                console.error('Error loading stats:', error);
-            }
-        }
-
-        loadStats();
+        fetch('/api/status').then(r => r.json()).then(data => {
+            document.getElementById('tradesCount').textContent = data.total_trades || 0;
+            document.getElementById('robotsCount').textContent = data.challenge?.total_bots || 10;
+        });
     </script>
 </body>
 
