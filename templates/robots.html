@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>🤖 الروبوتات</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #0a0a1a;
+            --bg-secondary: #1a1432;
+            --bg-card: rgba(30, 30, 60, 0.5);
+            --gold: #ffd700;
+            --gold-light: #ffed4a;
+            --green: #00ff88;
+            --red: #ff6b6b;
+            --blue: #4facfe;
+            --purple: #a855f7;
+            --text-primary: #ffffff;
+            --text-secondary: rgba(255, 255, 255, 0.7);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background: linear-gradient(135deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
+            color: var(--text-primary);
+            min-height: 100vh;
+            padding-bottom: 80px;
+        }
+
+        .header {
+            background: rgba(10, 10, 26, 0.95);
+            backdrop-filter: blur(20px);
+            padding: 15px 20px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid rgba(255, 215, 0, 0.1);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .page-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--gold);
+        }
+
+        .robots-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            padding: 20px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .robot-card {
+            background: var(--bg-card);
+            border-radius: 20px;
+            padding: 20px;
+            border: 1px solid rgba(255, 215, 0, 0.1);
+            text-align: center;
+            text-decoration: none;
+            color: var(--text-primary);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .robot-card:hover {
+            border-color: var(--gold);
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(255, 215, 0, 0.2);
+        }
+
+        .robot-emoji {
+            font-size: 48px;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .robot-name {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .robot-title {
+            font-size: 12px;
+            color: var(--gold);
+            margin-bottom: 10px;
+        }
+
+        .robot-stats {
+            display: flex;
+            justify-content: space-around;
+            margin-bottom: 15px;
+            padding: 10px;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 10px;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .stat-label {
+            font-size: 10px;
+            color: var(--text-secondary);
+        }
+
+        .robot-risk {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 15px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .risk-low {
+            background: rgba(0, 255, 136, 0.2);
+            color: var(--green);
+        }
+
+        .risk-medium {
+            background: rgba(255, 215, 0, 0.2);
+            color: var(--gold);
+        }
+
+        .risk-high {
+            background: rgba(255, 107, 107, 0.2);
+            color: var(--red);
+        }
+
+        .copy-btn {
+            width: 100%;
+            padding: 10px;
+            margin-top: 10px;
+            background: linear-gradient(135deg, var(--gold), var(--gold-light));
+            border: none;
+            border-radius: 10px;
+            color: #000;
+            font-family: 'Tajawal', sans-serif;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .copy-btn:hover {
+            transform: scale(1.05);
+        }
+
+        .copy-btn.copied {
+            background: linear-gradient(135deg, var(--green), #00cc6a);
+        }
+
+        /* Bottom Nav */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(10, 10, 26, 0.98);
+            backdrop-filter: blur(20px);
+            border-top: 1px solid rgba(255, 215, 0, 0.1);
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            padding: 10px 0;
+            z-index: 1000;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            text-decoration: none;
+            color: var(--text-secondary);
+            font-size: 11px;
+            padding: 8px 12px;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .nav-item:hover,
+        .nav-item.active {
+            color: var(--gold);
+        }
+
+        .nav-item.center {
+            background: linear-gradient(135deg, var(--gold), var(--gold-light));
+            color: #000;
+            padding: 12px 20px;
+            border-radius: 15px;
+            margin-top: -20px;
+            box-shadow: 0 5px 20px rgba(255, 215, 0, 0.3);
+        }
+
+        .nav-icon {
+            font-size: 20px;
+        }
+
+        .nav-item.center .nav-icon {
+            font-size: 24px;
+        }
+
+        /* Toast */
+        .toast {
+            position: fixed;
+            bottom: 100px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: var(--green);
+            color: #000;
+            padding: 12px 24px;
+            border-radius: 10px;
+            font-weight: 600;
+            opacity: 0;
+            transition: all 0.3s ease;
+            z-index: 2000;
+        }
+
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+    </style>
+</head>
+
+<body>
+    <header class="header">
+        <div class="header-content">
+            <h1 class="page-title">🤖 الروبوتات</h1>
+            <span>10 روبوتات</span>
+        </div>
+    </header>
+
+    <div class="robots-grid" id="robotsGrid">
+        <!-- Will be populated by JS -->
+    </div>
+
+    <div class="toast" id="toast">تم نسخ الروبوت بنجاح!</div>
+
+    <nav class="bottom-nav">
+        <a href="/trades" class="nav-item">
+            <span class="nav-icon">📋</span>
+            <span>الصفقات</span>
+        </a>
+        <a href="/portfolio" class="nav-item">
+            <span class="nav-icon">💼</span>
+            <span>المحفظة</span>
+        </a>
+        <a href="/robots" class="nav-item center active">
+            <span class="nav-icon">🤖</span>
+            <span>الروبوتات</span>
+        </a>
+        <a href="/reporter" class="nav-item">
+            <span class="nav-icon">📰</span>
+            <span>الراصد</span>
+        </a>
+        <a href="/more" class="nav-item">
+            <span class="nav-icon">⚙️</span>
+            <span>المزيد</span>
+        </a>
+    </nav>
+
+    <script>
+        const robotEmojis = {
+            'hunter': '🎯', 'analyst': '💭', 'lightning': '⚡',
+            'sniper': '🔫', 'mastermind': '🧠', 'brave': '🦁',
+            'guardian': '🛡️', 'wave': '🌊', 'striker': '💪', 'jewel': '💎'
+        };
+
+        async function loadRobots() {
+            try {
+                const res = await fetch('/api/robots');
+                const data = await res.json();
+                renderRobots(data.robots || []);
+            } catch (error) {
+                console.error('Error loading robots:', error);
+            }
+        }
+
+        function renderRobots(robots) {
+            const grid = document.getElementById('robotsGrid');
+            grid.innerHTML = robots.map(robot => {
+                const emoji = robotEmojis[robot.id] || robotEmojis[robot.bot_id] || '🤖';
+                const riskClass = robot.risk === 'high' ? 'risk-high' :
+                    robot.risk === 'low' ? 'risk-low' : 'risk-medium';
+                const riskText = robot.risk === 'high' ? 'عالي' :
+                    robot.risk === 'low' ? 'منخفض' : 'متوسط';
+
+                return `
+                    <div class="robot-card" onclick="viewRobot('${robot.id || robot.bot_id}')">
+                        <span class="robot-emoji">${emoji}</span>
+                        <div class="robot-name">${robot.name}</div>
+                        <div class="robot-title">${robot.human_name}</div>
+                        <div class="robot-stats">
+                            <div class="stat">
+                                <div class="stat-value">${robot.total_trades || 0}</div>
+                                <div class="stat-label">صفقات</div>
+                            </div>
+                            <div class="stat">
+                                <div class="stat-value">${robot.win_rate || 0}%</div>
+                                <div class="stat-label">نجاح</div>
+                            </div>
+                        </div>
+                        <span class="robot-risk ${riskClass}">مخاطرة ${riskText}</span>
+                        <button class="copy-btn" onclick="event.stopPropagation(); copyBot('${robot.id || robot.bot_id}', this)">
+                            نسخ الروبوت
+                        </button>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function viewRobot(robotId) {
+            window.location.href = `/robot/${robotId}`;
+        }
+
+        async function copyBot(botId, btn) {
+            try {
+                const res = await fetch('/api/portfolio/copy', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ bot_id: botId, allocation: 5000 })
+                });
+                const data = await res.json();
+
+                if (data.success) {
+                    btn.textContent = 'تم النسخ ✓';
+                    btn.classList.add('copied');
+                    showToast('تم نسخ الروبوت بنجاح!');
+                } else {
+                    showToast(data.message || 'حدث خطأ');
+                }
+            } catch (error) {
+                showToast('حدث خطأ في الاتصال');
+            }
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 3000);
+        }
+
+        loadRobots();
+    </script>
+</body>
+
+</html>

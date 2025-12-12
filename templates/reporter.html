@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎙️ الراصد</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0a0a1a;
+            --card: rgba(30, 30, 60, 0.5);
+            --gold: #ffd700;
+            --green: #00ff88;
+            --red: #ff6b6b;
+            --purple: #a855f7;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background: linear-gradient(135deg, #0a0a1a, #1a1432);
+            color: #fff;
+            min-height: 100vh;
+            padding-bottom: 80px;
+        }
+
+        .header {
+            background: rgba(10, 10, 26, 0.95);
+            padding: 15px 20px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid rgba(255, 215, 0, 0.1);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .avatar {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--purple), #4facfe);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            border: 2px solid var(--gold);
+        }
+
+        .info h1 {
+            font-size: 18px;
+            color: var(--gold);
+        }
+
+        .info p {
+            font-size: 12px;
+            opacity: 0.7;
+        }
+
+        .content {
+            padding: 15px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .breaking {
+            background: linear-gradient(135deg, var(--red), #cc5555);
+            padding: 12px 20px;
+            margin-bottom: 20px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .breaking-label {
+            background: #fff;
+            color: var(--red);
+            padding: 4px 10px;
+            border-radius: 5px;
+            font-weight: 800;
+            font-size: 12px;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .stat {
+            background: var(--card);
+            border-radius: 15px;
+            padding: 15px;
+            text-align: center;
+        }
+
+        .stat h3 {
+            font-size: 24px;
+            color: var(--gold);
+        }
+
+        .stat p {
+            font-size: 11px;
+            opacity: 0.7;
+        }
+
+        .report {
+            background: var(--card);
+            border-radius: 20px;
+            padding: 20px;
+            margin-bottom: 15px;
+            border: 1px solid rgba(255, 215, 0, 0.1);
+        }
+
+        .report-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+
+        .report-type {
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 11px;
+            font-weight: 700;
+            background: rgba(168, 85, 247, 0.3);
+            color: var(--purple);
+        }
+
+        .report-title {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .report-content {
+            font-size: 14px;
+            line-height: 1.8;
+            opacity: 0.8;
+            margin-bottom: 10px;
+        }
+
+        .report-quote {
+            background: rgba(255, 215, 0, 0.1);
+            border-right: 3px solid var(--gold);
+            padding: 12px;
+            border-radius: 0 10px 10px 0;
+            font-style: italic;
+        }
+
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(10, 10, 26, 0.98);
+            border-top: 1px solid rgba(255, 215, 0, 0.1);
+            display: flex;
+            justify-content: space-around;
+            padding: 10px 0;
+            z-index: 1000;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            text-decoration: none;
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 11px;
+        }
+
+        .nav-item:hover,
+        .nav-item.active {
+            color: var(--gold);
+        }
+
+        .nav-item.center {
+            background: linear-gradient(135deg, var(--gold), #ffed4a);
+            color: #000;
+            padding: 12px 20px;
+            border-radius: 15px;
+            margin-top: -20px;
+        }
+
+        .nav-icon {
+            font-size: 20px;
+        }
+    </style>
+</head>
+
+<body>
+    <header class="header">
+        <div class="avatar">🎙️</div>
+        <div class="info">
+            <h1>الراصد</h1>
+            <p>المراسل الساخر لأحداث الروبوتات</p>
+        </div>
+    </header>
+    <div class="content">
+        <div class="breaking">
+            <span class="breaking-label">عاجل</span>
+            <span id="breakingText">جاري تحميل آخر الأحداث...</span>
+        </div>
+        <div class="stats">
+            <div class="stat">
+                <h3 id="totalTrades">0</h3>
+                <p>صفقة اليوم</p>
+            </div>
+            <div class="stat">
+                <h3 id="topBot">--</h3>
+                <p>المتصدر</p>
+            </div>
+            <div class="stat">
+                <h3 id="mood">📊</h3>
+                <p>مزاج السوق</p>
+            </div>
+        </div>
+        <div id="reports"></div>
+    </div>
+    <nav class="bottom-nav">
+        <a href="/trades" class="nav-item"><span class="nav-icon">📋</span><span>الصفقات</span></a>
+        <a href="/portfolio" class="nav-item"><span class="nav-icon">💼</span><span>المحفظة</span></a>
+        <a href="/robots" class="nav-item center"><span class="nav-icon">🤖</span><span>الروبوتات</span></a>
+        <a href="/news" class="nav-item"><span class="nav-icon">📰</span><span>الأخبار</span></a>
+        <a href="/more" class="nav-item"><span class="nav-icon">⚙️</span><span>المزيد</span></a>
+    </nav>
+    <script>
+        const emojis = { hunter: '🎯', analyst: '💭', lightning: '⚡', sniper: '🔫', mastermind: '🧠', brave: '🦁', guardian: '🛡️', wave: '🌊', striker: '💪', jewel: '💎' };
+        const names = { hunter: 'رائد', analyst: 'وجدان', lightning: 'بيان', sniper: 'ذيب', mastermind: 'ثامر', brave: 'جسور', guardian: 'رزين', wave: 'صامل', striker: 'حازم', jewel: 'جوهرة' };
+        const jokes = ['يبدو أنه شم رائحة الربح! 🔮', 'دخل السوق بثقة الأسد! 🦁', 'يثق بنفسه كثيراً هذه المرة! 🤞', 'قرر المغامرة... أتمنى له التوفيق! 😅'];
+
+        async function load() {
+            const [t, s] = await Promise.all([fetch('/api/trades').then(r => r.json()), fetch('/api/status').then(r => r.json())]);
+            const trades = t.trades || [];
+            document.getElementById('totalTrades').textContent = trades.length;
+            if (s.top_bots?.[0]) document.getElementById('topBot').textContent = emojis[s.top_bots[0].bot_id] || '🤖';
+            if (trades[0]) document.getElementById('breakingText').textContent = `${names[trades[0].bot_id] || trades[0].bot_name} ينفذ صفقة على ${trades[0].symbol}!`;
+            document.getElementById('reports').innerHTML = trades.slice(0, 8).map((tr, i) => {
+                const e = emojis[tr.bot_id] || '🤖', n = names[tr.bot_id] || tr.bot_name, j = jokes[i % jokes.length];
+                return `<div class="report"><div class="report-header"><span class="report-type">تقرير ساخر</span><span style="opacity:0.5;font-size:11px">منذ دقائق</span></div><h2 class="report-title">${e} ${n} ${tr.action === 'buy' ? 'يشتري' : 'يبيع'} ${tr.symbol}</h2><p class="report-content">${j}</p><div class="report-quote">"${tr.reason}"</div></div>`;
+            }).join('') || '<p style="text-align:center;padding:40px;opacity:0.7">الراصد في استراحة قهوة ☕</p>';
+        }
+        load(); setInterval(load, 15000);
+    </script>
+</body>
+
+</html>
