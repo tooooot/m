@@ -25,6 +25,10 @@ class BaseStrategy(ABC):
         self.winning_trades = 0
         self.total_pnl = 0.0
         self.active = True
+        # رصيد ابتدائي وتاريخ
+        self.initial_balance = 100000.0
+        self.current_balance = 100000.0
+        self.balance_history = [{"time": datetime.now().isoformat(), "balance": 100000.0}]
     
     @abstractmethod
     def analyze(self, market_data: dict) -> dict:
@@ -58,8 +62,16 @@ class BaseStrategy(ABC):
         """تسجيل نتيجة صفقة"""
         self.total_trades += 1
         self.total_pnl += profit
+        self.current_balance += profit
         if profit > 0:
             self.winning_trades += 1
+        # حفظ في التاريخ (آخر 50 نقطة)
+        self.balance_history.append({
+            "time": datetime.now().isoformat(),
+            "balance": round(self.current_balance, 2)
+        })
+        if len(self.balance_history) > 50:
+            self.balance_history = self.balance_history[-50:]
     
     @property
     def win_rate(self) -> float:
@@ -67,6 +79,11 @@ class BaseStrategy(ABC):
         if self.total_trades == 0:
             return 0
         return (self.winning_trades / self.total_trades) * 100
+    
+    @property
+    def pnl_percent(self) -> float:
+        """نسبة الربح/الخسارة"""
+        return ((self.current_balance - self.initial_balance) / self.initial_balance) * 100
     
     def to_dict(self) -> dict:
         """تحويل لقاموس"""
@@ -83,6 +100,10 @@ class BaseStrategy(ABC):
             "winning_trades": self.winning_trades,
             "win_rate": round(self.win_rate, 1),
             "total_pnl": round(self.total_pnl, 2),
+            "pnl_percent": round(self.pnl_percent, 2),
+            "initial_balance": self.initial_balance,
+            "current_balance": round(self.current_balance, 2),
+            "balance_history": self.balance_history[-20:],
             "active": self.active
         }
 
