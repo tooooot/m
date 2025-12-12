@@ -14,6 +14,7 @@
             --green: #00ff88;
             --red: #ff6b6b;
             --blue: #4facfe;
+            --twitter: #1DA1F2;
         }
 
         * {
@@ -43,15 +44,41 @@
             color: var(--gold);
         }
 
-        .header p {
-            font-size: 12px;
-            opacity: 0.7;
-        }
-
         .content {
             padding: 15px;
             max-width: 700px;
             margin: 0 auto;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 0;
+            margin-bottom: 20px;
+            background: var(--card);
+            border-radius: 15px;
+            overflow: hidden;
+        }
+
+        .tab {
+            flex: 1;
+            padding: 12px;
+            text-align: center;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+            border: none;
+            background: transparent;
+            color: #fff;
+        }
+
+        .tab:hover,
+        .tab.active {
+            background: linear-gradient(135deg, var(--gold), #ffed4a);
+            color: #000;
+        }
+
+        .tab-twitter.active {
+            background: linear-gradient(135deg, var(--twitter), #1a91da);
         }
 
         .sources {
@@ -63,27 +90,26 @@
         }
 
         .source-tab {
-            padding: 10px 18px;
+            padding: 8px 15px;
             background: var(--card);
             border: 1px solid rgba(255, 215, 0, 0.1);
-            border-radius: 25px;
-            font-weight: 600;
+            border-radius: 20px;
+            font-size: 13px;
             cursor: pointer;
             white-space: nowrap;
-            transition: 0.3s;
         }
 
         .source-tab:hover,
         .source-tab.active {
-            background: linear-gradient(135deg, var(--gold), #ffed4a);
-            color: #000;
+            background: rgba(255, 215, 0, 0.2);
+            color: var(--gold);
         }
 
-        .stocks-summary {
+        .section {
             background: var(--card);
             border-radius: 20px;
             padding: 20px;
-            margin-bottom: 20px;
+            margin-bottom: 15px;
         }
 
         .section-title {
@@ -91,8 +117,100 @@
             font-weight: 700;
             color: var(--gold);
             margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
         }
 
+        /* Momentum */
+        .momentum-grid {
+            display: grid;
+            gap: 12px;
+        }
+
+        .momentum-card {
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 15px;
+            padding: 15px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .momentum-rank {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--gold), #ffed4a);
+            color: #000;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 18px;
+        }
+
+        .momentum-info {
+            flex: 1;
+        }
+
+        .momentum-name {
+            font-weight: 700;
+            font-size: 16px;
+        }
+
+        .momentum-stats {
+            display: flex;
+            gap: 10px;
+            margin-top: 5px;
+        }
+
+        .m-stat {
+            font-size: 11px;
+            padding: 3px 8px;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .m-stat.tweets {
+            background: rgba(29, 161, 242, 0.2);
+            color: var(--twitter);
+        }
+
+        .momentum-sentiment {
+            text-align: left;
+        }
+
+        .sent-badge {
+            padding: 6px 12px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 600;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .sent-pos {
+            background: rgba(0, 255, 136, 0.2);
+            color: var(--green);
+        }
+
+        .sent-neg {
+            background: rgba(255, 107, 107, 0.2);
+            color: var(--red);
+        }
+
+        .sent-neu {
+            background: rgba(255, 215, 0, 0.2);
+            color: var(--gold);
+        }
+
+        .rec-text {
+            font-size: 11px;
+            opacity: 0.7;
+        }
+
+        /* Stocks Summary */
         .stocks-grid {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
@@ -103,19 +221,17 @@
             background: rgba(255, 255, 255, 0.03);
             border-radius: 12px;
             padding: 15px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
         }
 
         .stock-info h4 {
             font-size: 14px;
-            margin-bottom: 5px;
+            margin-bottom: 8px;
         }
 
         .stock-stats {
             display: flex;
-            gap: 8px;
+            flex-wrap: wrap;
+            gap: 5px;
         }
 
         .stat-badge {
@@ -141,7 +257,7 @@
         }
 
         .stock-rec {
-            text-align: left;
+            margin-top: 10px;
         }
 
         .rec-badge {
@@ -166,79 +282,63 @@
             color: var(--gold);
         }
 
-        .news-section {
-            margin-top: 20px;
-        }
-
-        .news-card {
+        /* News & Tweets */
+        .feed-card {
             background: var(--card);
             border-radius: 15px;
             padding: 15px;
             margin-bottom: 12px;
         }
 
-        .news-header {
+        .feed-header {
             display: flex;
             justify-content: space-between;
             margin-bottom: 8px;
         }
 
-        .news-source {
-            background: rgba(255, 215, 0, 0.1);
+        .feed-source {
             padding: 3px 10px;
             border-radius: 10px;
             font-size: 11px;
+        }
+
+        .src-twitter {
+            background: rgba(29, 161, 242, 0.2);
+            color: var(--twitter);
+        }
+
+        .src-news {
+            background: rgba(255, 215, 0, 0.1);
             color: var(--gold);
         }
 
-        .news-time {
+        .feed-time {
             font-size: 11px;
             opacity: 0.6;
         }
 
-        .news-text {
+        .feed-text {
             font-size: 14px;
             line-height: 1.7;
             margin-bottom: 10px;
         }
 
-        .news-footer {
+        .feed-footer {
             display: flex;
             justify-content: space-between;
             align-items: center;
         }
 
-        .news-symbol {
+        .feed-symbol {
             font-weight: 600;
             color: var(--gold);
         }
 
-        .news-sentiment {
+        .feed-engagement {
             display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .sent-badge {
-            padding: 4px 10px;
-            border-radius: 12px;
-            font-size: 11px;
-            font-weight: 600;
-        }
-
-        .sent-pos {
-            background: rgba(0, 255, 136, 0.2);
-            color: var(--green);
-        }
-
-        .sent-neg {
-            background: rgba(255, 107, 107, 0.2);
-            color: var(--red);
-        }
-
-        .sent-neu {
-            background: rgba(255, 215, 0, 0.2);
-            color: var(--gold);
+            gap: 12px;
+            font-size: 12px;
+            opacity: 0.7;
         }
 
         .bottom-nav {
@@ -280,30 +380,60 @@
         .nav-icon {
             font-size: 20px;
         }
+
+        .hidden {
+            display: none;
+        }
     </style>
 </head>
 
 <body>
     <header class="header">
-        <h1>📰 مركز الأخبار</h1>
-        <p>تحليل عاطفي للأخبار بالذكاء الاصطناعي</p>
+        <h1>📰 مركز الأخبار والتغريدات</h1>
     </header>
     <div class="content">
-        <div class="sources">
-            <div class="source-tab active" data-source="all">الكل</div>
-            <div class="source-tab" data-source="أرقام">أرقام</div>
-            <div class="source-tab" data-source="الاقتصادية">الاقتصادية</div>
-            <div class="source-tab" data-source="رويترز">رويترز</div>
+        <div class="tabs">
+            <button class="tab active" data-tab="news">📰 الأخبار</button>
+            <button class="tab tab-twitter" data-tab="twitter">🐦 تويتر</button>
+            <button class="tab" data-tab="momentum">🔥 الزخم</button>
         </div>
 
-        <div class="stocks-summary">
-            <h3 class="section-title">📊 ملخص الأسهم (عدد الأخبار والتوصية)</h3>
-            <div class="stocks-grid" id="stocksGrid"></div>
+        <!-- News Tab -->
+        <div id="newsTab">
+            <div class="sources">
+                <div class="source-tab active" data-source="all">الكل</div>
+                <div class="source-tab" data-source="أرقام">أرقام</div>
+                <div class="source-tab" data-source="الاقتصادية">الاقتصادية</div>
+                <div class="source-tab" data-source="رويترز">رويترز</div>
+            </div>
+
+            <div class="section">
+                <h3 class="section-title">📊 ملخص الأسهم</h3>
+                <div class="stocks-grid" id="stocksGrid"></div>
+            </div>
+
+            <div class="section">
+                <h3 class="section-title">📰 آخر الأخبار</h3>
+                <div id="newsList"></div>
+            </div>
         </div>
 
-        <div class="news-section">
-            <h3 class="section-title">📰 آخر الأخبار</h3>
-            <div id="newsList"></div>
+        <!-- Twitter Tab -->
+        <div id="twitterTab" class="hidden">
+            <div class="section">
+                <h3 class="section-title">🐦 آخر التغريدات</h3>
+                <div id="tweetsList"></div>
+            </div>
+        </div>
+
+        <!-- Momentum Tab -->
+        <div id="momentumTab" class="hidden">
+            <div class="section">
+                <h3 class="section-title">🔥 زخم التغريدات (الأكثر تداولاً)</h3>
+                <p style="font-size:12px;opacity:0.7;margin-bottom:15px">الأسهم مرتبة حسب عدد التغريدات مع تحليل المشاعر
+                </p>
+                <div class="momentum-grid" id="momentumGrid"></div>
+            </div>
         </div>
     </div>
 
@@ -316,11 +446,28 @@
     </nav>
 
     <script>
+        const stockNames = { '1120.SR': 'الراجحي', '2222.SR': 'أرامكو', '2010.SR': 'سابك', '7010.SR': 'STC', '4030.SR': 'الأهلي', '1180.SR': 'الإنماء' };
         let currentSource = 'all';
         let allNews = [];
+        let allTweets = [];
 
-        const stockNames = { '1120.SR': 'الراجحي', '2222.SR': 'أرامكو', '2010.SR': 'سابك', '7010.SR': 'STC', '4030.SR': 'الأهلي', '1180.SR': 'الإنماء' };
+        // Tab switching
+        document.querySelectorAll('.tab').forEach(tab => {
+            tab.addEventListener('click', function () {
+                document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+                this.classList.add('active');
 
+                document.getElementById('newsTab').classList.add('hidden');
+                document.getElementById('twitterTab').classList.add('hidden');
+                document.getElementById('momentumTab').classList.add('hidden');
+
+                if (this.dataset.tab === 'news') document.getElementById('newsTab').classList.remove('hidden');
+                else if (this.dataset.tab === 'twitter') document.getElementById('twitterTab').classList.remove('hidden');
+                else if (this.dataset.tab === 'momentum') document.getElementById('momentumTab').classList.remove('hidden');
+            });
+        });
+
+        // Source filtering
         document.querySelectorAll('.source-tab').forEach(tab => {
             tab.addEventListener('click', function () {
                 document.querySelectorAll('.source-tab').forEach(t => t.classList.remove('active'));
@@ -330,93 +477,122 @@
             });
         });
 
-        async function loadNews() {
-            try {
-                const res = await fetch('/api/news/analyzed');
-                const data = await res.json();
-                allNews = data.news || [];
-                updateStocksSummary();
-                renderNews();
-            } catch (e) { console.error(e); }
+        async function loadData() {
+            const [newsRes, tweetsRes, momentumRes] = await Promise.all([
+                fetch('/api/news/analyzed').then(r => r.json()),
+                fetch('/api/twitter').then(r => r.json()),
+                fetch('/api/twitter/momentum').then(r => r.json())
+            ]);
+
+            allNews = newsRes.news || [];
+            allTweets = tweetsRes.tweets || [];
+
+            updateStocksSummary();
+            renderNews();
+            renderTweets();
+            renderMomentum(momentumRes.momentum || []);
         }
 
         function updateStocksSummary() {
             const stockStats = {};
+            Object.keys(stockNames).forEach(sym => { stockStats[sym] = { total: 0, pos: 0, neg: 0 }; });
 
-            // Initialize all stocks
-            Object.keys(stockNames).forEach(sym => {
-                stockStats[sym] = { total: 0, pos: 0, neg: 0, neu: 0 };
-            });
-
-            // Count news per stock
             allNews.forEach(n => {
                 if (stockStats[n.symbol]) {
                     stockStats[n.symbol].total++;
                     if (n.sentiment === 'positive') stockStats[n.symbol].pos++;
                     else if (n.sentiment === 'negative') stockStats[n.symbol].neg++;
-                    else stockStats[n.symbol].neu++;
                 }
             });
 
-            let html = '';
-            Object.entries(stockStats).forEach(([symbol, stats]) => {
-                const name = stockNames[symbol] || symbol;
-
+            let html = Object.entries(stockStats).map(([sym, stats]) => {
+                const name = stockNames[sym];
                 let rec = 'انتظار', recClass = 'rec-hold';
                 if (stats.total > 0) {
-                    const posPercent = (stats.pos / stats.total * 100);
-                    const negPercent = (stats.neg / stats.total * 100);
-                    if (posPercent > 50) { rec = 'شراء'; recClass = 'rec-buy'; }
-                    else if (negPercent > 50) { rec = 'بيع'; recClass = 'rec-sell'; }
+                    if (stats.pos > stats.neg) { rec = 'شراء'; recClass = 'rec-buy'; }
+                    else if (stats.neg > stats.pos) { rec = 'بيع'; recClass = 'rec-sell'; }
                 }
-
-                html += `<div class="stock-card">
+                return `<div class="stock-card">
                     <div class="stock-info">
                         <h4>${name}</h4>
                         <div class="stock-stats">
-                            <span class="stat-badge badge-news">📰 ${stats.total} خبر</span>
+                            <span class="stat-badge badge-news">📰 ${stats.total}</span>
                             <span class="stat-badge badge-pos">+${stats.pos}</span>
                             <span class="stat-badge badge-neg">-${stats.neg}</span>
                         </div>
-                    </div>
-                    <div class="stock-rec">
-                        <span class="rec-badge ${recClass}">${rec}</span>
-                    </div>
-                </div>`;
-            });
-
-            document.getElementById('stocksGrid').innerHTML = html || '<p style="text-align:center;opacity:0.6">لا توجد بيانات</p>';
-        }
-
-        function renderNews() {
-            const filtered = currentSource === 'all' ? allNews : allNews.filter(n => n.source === currentSource);
-
-            const html = filtered.map(n => {
-                const sentClass = n.sentiment === 'positive' ? 'sent-pos' : n.sentiment === 'negative' ? 'sent-neg' : 'sent-neu';
-                const sentText = n.sentiment_ar || n.sentiment;
-                const recClass = n.recommendation_class === 'buy' || n.recommendation_class === 'strong-buy' ? 'rec-buy' : n.recommendation_class === 'sell' || n.recommendation_class === 'strong-sell' ? 'rec-sell' : 'rec-hold';
-
-                return `<div class="news-card">
-                    <div class="news-header">
-                        <span class="news-source">${n.source}</span>
-                        <span class="news-time">${n.time_ago}</span>
-                    </div>
-                    <p class="news-text">${n.title}</p>
-                    <div class="news-footer">
-                        <span class="news-symbol">${stockNames[n.symbol] || n.symbol}</span>
-                        <div class="news-sentiment">
-                            <span class="sent-badge ${sentClass}">${sentText}</span>
-                            <span class="rec-badge ${recClass}">${n.recommendation}</span>
-                        </div>
+                        <div class="stock-rec"><span class="rec-badge ${recClass}">${rec}</span></div>
                     </div>
                 </div>`;
             }).join('');
 
-            document.getElementById('newsList').innerHTML = html || '<p style="text-align:center;padding:30px;opacity:0.6">لا توجد أخبار</p>';
+            document.getElementById('stocksGrid').innerHTML = html;
         }
 
-        loadNews();
-        setInterval(loadNews, 30000);
+        function renderNews() {
+            const filtered = currentSource === 'all' ? allNews : allNews.filter(n => n.source === currentSource);
+            const html = filtered.map(n => {
+                const sentClass = n.sentiment === 'positive' ? 'sent-pos' : n.sentiment === 'negative' ? 'sent-neg' : 'sent-neu';
+                return `<div class="feed-card">
+                    <div class="feed-header">
+                        <span class="feed-source src-news">${n.source}</span>
+                        <span class="feed-time">${n.time_ago}</span>
+                    </div>
+                    <p class="feed-text">${n.title}</p>
+                    <div class="feed-footer">
+                        <span class="feed-symbol">${stockNames[n.symbol] || n.symbol}</span>
+                        <span class="sent-badge ${sentClass}">${n.sentiment_ar || n.sentiment}</span>
+                    </div>
+                </div>`;
+            }).join('');
+            document.getElementById('newsList').innerHTML = html || '<p style="text-align:center;opacity:0.6">لا توجد أخبار</p>';
+        }
+
+        function renderTweets() {
+            const html = allTweets.map(t => {
+                const sentClass = t.sentiment === 'positive' ? 'sent-pos' : t.sentiment === 'negative' ? 'sent-neg' : 'sent-neu';
+                return `<div class="feed-card">
+                    <div class="feed-header">
+                        <span class="feed-source src-twitter">🐦 تويتر</span>
+                        <span class="feed-time">${t.time_ago}</span>
+                    </div>
+                    <p class="feed-text">${t.text}</p>
+                    <div class="feed-footer">
+                        <span class="feed-symbol">${stockNames[t.symbol] || t.symbol}</span>
+                        <div class="feed-engagement">
+                            <span>❤️ ${t.likes}</span>
+                            <span>🔁 ${t.retweets}</span>
+                        </div>
+                    </div>
+                </div>`;
+            }).join('');
+            document.getElementById('tweetsList').innerHTML = html || '<p style="text-align:center;opacity:0.6">لا توجد تغريدات</p>';
+        }
+
+        function renderMomentum(momentum) {
+            const html = momentum.map((m, i) => {
+                const name = stockNames[m.symbol] || m.symbol;
+                const sentClass = m.sentiment_score > 30 ? 'sent-pos' : m.sentiment_score < -30 ? 'sent-neg' : 'sent-neu';
+                return `<div class="momentum-card">
+                    <div class="momentum-rank">${i + 1}</div>
+                    <div class="momentum-info">
+                        <div class="momentum-name">${name}</div>
+                        <div class="momentum-stats">
+                            <span class="m-stat tweets">🐦 ${m.tweets} تغريدة</span>
+                            <span class="m-stat">❤️ ${m.likes}</span>
+                            <span class="m-stat">🔁 ${m.retweets}</span>
+                        </div>
+                    </div>
+                    <div class="momentum-sentiment">
+                        <span class="sent-badge ${sentClass}">${m.overall_sentiment || 'محايد'}</span>
+                        <span class="rec-text">التوصية: ${m.recommendation || 'انتظار'}</span>
+                    </div>
+                </div>`;
+            }).join('');
+            document.getElementById('momentumGrid').innerHTML = html || '<p style="text-align:center;opacity:0.6">لا توجد بيانات</p>';
+        }
+
+        loadData();
+        setInterval(loadData, 30000);
     </script>
 </body>
 

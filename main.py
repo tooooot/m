@@ -258,6 +258,35 @@ def api_news_analyzed():
     })
 
 
+@app.route("/api/twitter")
+def api_twitter():
+    """تغريدات تويتر"""
+    tweets = news_service.get_twitter_feed(15)
+    
+    analyzed = []
+    for tweet in tweets:
+        analysis = news_analyzer.analyze(tweet["text"])
+        analyzed.append({
+            **tweet,
+            **analysis
+        })
+    
+    return jsonify({
+        "success": True,
+        "tweets": analyzed
+    })
+
+
+@app.route("/api/twitter/momentum")
+def api_twitter_momentum():
+    """زخم التغريدات"""
+    momentum = news_service.get_twitter_momentum()
+    return jsonify({
+        "success": True,
+        "momentum": momentum
+    })
+
+
 # =============================================================================
 # الثريدات الخلفية
 # =============================================================================

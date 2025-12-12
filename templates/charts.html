@@ -432,12 +432,24 @@
         const names = { hunter: 'رائد', analyst: 'وجدان', lightning: 'بيان', sniper: 'ذيب', mastermind: 'ثامر', brave: 'جسور', guardian: 'رزين', wave: 'صامل', striker: 'حازم', jewel: 'جوهرة' };
         const strategies = { hunter: 'صياد الترند', analyst: 'محللة المشاعر', lightning: 'المضارب السريع', sniper: 'قناص RSI', mastermind: 'خبير MACD', brave: 'المغامر', guardian: 'حارس البولنجر', wave: 'راكب الموجة', striker: 'محلل السيولة', jewel: 'صائدة فيبوناتشي' };
 
+        // رموز TradingView للأسهم السعودية
+        const tvSymbols = {
+            '1120.SR': 'TADAWUL:1120',  // الراجحي
+            '2222.SR': 'TADAWUL:2222',  // أرامكو
+            '2010.SR': 'TADAWUL:2010',  // سابك
+            '7010.SR': 'TADAWUL:7010',  // STC
+            '4030.SR': 'TADAWUL:1180',  // الأهلي - استخدم الإنماء مؤقتاً
+            '1180.SR': 'TADAWUL:1180'   // الإنماء
+        };
+
         function createChart() {
             document.getElementById('tvWidget').innerHTML = '';
+            const tvSymbol = tvSymbols[currentSymbol] || 'TADAWUL:1120';
+
             new TradingView.widget({
                 width: "100%",
                 height: 400,
-                symbol: "TADAWUL:" + currentSymbol.replace('.SR', ''),
+                symbol: tvSymbol,
                 interval: currentTF,
                 timezone: "Asia/Riyadh",
                 theme: "dark",
@@ -447,7 +459,8 @@
                 enable_publishing: false,
                 hide_top_toolbar: false,
                 save_image: false,
-                container_id: "tvWidget"
+                container_id: "tvWidget",
+                studies: ["RSI@tv-basicstudies", "MACD@tv-basicstudies"]
             });
         }
 
