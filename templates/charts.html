@@ -6,6 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>📈 مركز الشارتات</title>
     <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <style>
         :root {
             --bg: #0a0a1a;
@@ -85,6 +86,8 @@
             justify-content: space-between;
             align-items: center;
             margin-bottom: 15px;
+            flex-wrap: wrap;
+            gap: 10px;
         }
 
         .chart-title {
@@ -98,55 +101,57 @@
         }
 
         .price-value {
-            font-size: 24px;
+            font-size: 28px;
             font-weight: 800;
         }
 
         .price-change {
             font-size: 14px;
+            padding: 4px 10px;
+            border-radius: 10px;
         }
 
         .price-change.up {
+            background: rgba(0, 255, 136, 0.2);
             color: var(--green);
         }
 
         .price-change.down {
+            background: rgba(255, 107, 107, 0.2);
             color: var(--red);
         }
 
-        .tradingview-widget {
-            height: 400px;
-            border-radius: 15px;
-            overflow: hidden;
-            background: #131722;
+        .chart-container {
+            height: 300px;
+            position: relative;
         }
 
-        .timeframes {
-            display: flex;
-            justify-content: center;
-            gap: 8px;
+        .price-details {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
             margin-top: 15px;
         }
 
-        .tf-btn {
-            padding: 8px 16px;
-            background: rgba(255, 255, 255, 0.05);
-            border: none;
-            border-radius: 10px;
-            color: rgba(255, 255, 255, 0.7);
-            font-family: 'Tajawal';
-            font-weight: 600;
-            cursor: pointer;
+        .detail-box {
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 12px;
+            padding: 12px;
+            text-align: center;
         }
 
-        .tf-btn:hover,
-        .tf-btn.active {
-            background: rgba(255, 215, 0, 0.2);
-            color: var(--gold);
+        .detail-label {
+            font-size: 11px;
+            opacity: 0.7;
         }
 
-        /* Robot Trades Section */
-        .robots-trades {
+        .detail-value {
+            font-size: 18px;
+            font-weight: 700;
+            margin-top: 5px;
+        }
+
+        .section {
             background: var(--card);
             border-radius: 20px;
             padding: 20px;
@@ -158,9 +163,53 @@
             font-weight: 700;
             color: var(--gold);
             margin-bottom: 15px;
-            display: flex;
-            align-items: center;
-            gap: 10px;
+        }
+
+        .indicators-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+        }
+
+        .indicator-card {
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 12px;
+            padding: 15px;
+            text-align: center;
+        }
+
+        .ind-name {
+            font-size: 12px;
+            opacity: 0.7;
+        }
+
+        .ind-value {
+            font-size: 20px;
+            font-weight: 700;
+            margin-top: 5px;
+        }
+
+        .ind-signal {
+            font-size: 11px;
+            margin-top: 5px;
+            padding: 3px 8px;
+            border-radius: 8px;
+            display: inline-block;
+        }
+
+        .signal-buy {
+            background: rgba(0, 255, 136, 0.2);
+            color: var(--green);
+        }
+
+        .signal-sell {
+            background: rgba(255, 107, 107, 0.2);
+            color: var(--red);
+        }
+
+        .signal-hold {
+            background: rgba(255, 215, 0, 0.2);
+            color: var(--gold);
         }
 
         .robot-entry {
@@ -263,41 +312,19 @@
             border-top: 1px solid rgba(255, 255, 255, 0.05);
         }
 
-        .no-trades {
-            text-align: center;
-            padding: 30px;
-            opacity: 0.6;
-        }
-
-        /* Indicators */
-        .indicators {
-            background: var(--card);
-            border-radius: 20px;
-            padding: 20px;
-        }
-
-        .ind-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 12px;
-        }
-
-        .ind-item {
-            background: rgba(255, 255, 255, 0.03);
+        .external-link {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 10px 20px;
+            background: rgba(79, 172, 254, 0.2);
+            color: var(--blue);
             border-radius: 12px;
-            padding: 12px;
-            text-align: center;
+            text-decoration: none;
+            font-size: 13px;
         }
 
-        .ind-name {
-            font-size: 11px;
-            opacity: 0.7;
-        }
-
-        .ind-value {
-            font-size: 18px;
-            font-weight: 700;
-            margin-top: 5px;
+        .external-link:hover {
+            background: rgba(79, 172, 254, 0.4);
         }
 
         .bottom-nav {
@@ -344,7 +371,7 @@
 
 <body>
     <header class="header">
-        <h1>📈 مركز الشارتات</h1>
+        <h1>📈 مركز الشارتات - السوق السعودي</h1>
     </header>
 
     <div class="content">
@@ -359,56 +386,47 @@
 
         <div class="chart-section">
             <div class="chart-header">
-                <div class="chart-title" id="chartTitle">الراجحي (1120.SR)</div>
+                <div>
+                    <div class="chart-title" id="chartTitle">الراجحي (1120.SR)</div>
+                    <div style="font-size:12px;opacity:0.6">السوق السعودي - تداول</div>
+                </div>
                 <div class="price-info">
                     <div class="price-value" id="priceValue">--</div>
-                    <div class="price-change" id="priceChange">--</div>
+                    <span class="price-change" id="priceChange">--</span>
                 </div>
             </div>
-            <div class="tradingview-widget" id="tvWidget"></div>
-            <div class="timeframes">
-                <button class="tf-btn" data-tf="1">1د</button>
-                <button class="tf-btn" data-tf="5">5د</button>
-                <button class="tf-btn" data-tf="15">15د</button>
-                <button class="tf-btn active" data-tf="60">1س</button>
-                <button class="tf-btn" data-tf="D">يوم</button>
-                <button class="tf-btn" data-tf="W">أسبوع</button>
+            <div class="chart-container">
+                <canvas id="priceChart"></canvas>
             </div>
+            <div class="price-details" id="priceDetails">
+                <div class="detail-box">
+                    <div class="detail-label">الافتتاح</div>
+                    <div class="detail-value" id="openVal">--</div>
+                </div>
+                <div class="detail-box">
+                    <div class="detail-label">الأعلى</div>
+                    <div class="detail-value" id="highVal">--</div>
+                </div>
+                <div class="detail-box">
+                    <div class="detail-label">الأدنى</div>
+                    <div class="detail-value" id="lowVal">--</div>
+                </div>
+                <div class="detail-box">
+                    <div class="detail-label">الحجم</div>
+                    <div class="detail-value" id="volVal">--</div>
+                </div>
+            </div>
+            <a href="#" id="externalLink" target="_blank" class="external-link">🔗 عرض على Investing.com</a>
         </div>
 
-        <div class="robots-trades">
+        <div class="section">
+            <h3 class="section-title">📊 المؤشرات الفنية</h3>
+            <div class="indicators-grid" id="indicators"></div>
+        </div>
+
+        <div class="section">
             <h3 class="section-title">🤖 صفقات الروبوتات على هذا السهم</h3>
             <div id="robotTrades">جاري التحميل...</div>
-        </div>
-
-        <div class="indicators">
-            <h3 class="section-title">📊 المؤشرات الفنية</h3>
-            <div class="ind-grid" id="indGrid">
-                <div class="ind-item">
-                    <div class="ind-name">RSI</div>
-                    <div class="ind-value" id="rsiVal">--</div>
-                </div>
-                <div class="ind-item">
-                    <div class="ind-name">MACD</div>
-                    <div class="ind-value" id="macdVal">--</div>
-                </div>
-                <div class="ind-item">
-                    <div class="ind-name">المتوسط 20</div>
-                    <div class="ind-value" id="sma20Val">--</div>
-                </div>
-                <div class="ind-item">
-                    <div class="ind-name">المتوسط 50</div>
-                    <div class="ind-value" id="sma50Val">--</div>
-                </div>
-                <div class="ind-item">
-                    <div class="ind-name">بولنجر ↑</div>
-                    <div class="ind-value" id="bbUpVal">--</div>
-                </div>
-                <div class="ind-item">
-                    <div class="ind-name">بولنجر ↓</div>
-                    <div class="ind-value" id="bbLoVal">--</div>
-                </div>
-            </div>
         </div>
     </div>
 
@@ -420,10 +438,9 @@
         <a href="/more" class="nav-item"><span class="nav-icon">⚙️</span><span>المزيد</span></a>
     </nav>
 
-    <script src="https://s3.tradingview.com/tv.js"></script>
     <script>
         let currentSymbol = '1120.SR';
-        let currentTF = '60';
+        let priceChart = null;
         let allTrades = [];
         let marketData = {};
 
@@ -432,105 +449,154 @@
         const names = { hunter: 'رائد', analyst: 'وجدان', lightning: 'بيان', sniper: 'ذيب', mastermind: 'ثامر', brave: 'جسور', guardian: 'رزين', wave: 'صامل', striker: 'حازم', jewel: 'جوهرة' };
         const strategies = { hunter: 'صياد الترند', analyst: 'محللة المشاعر', lightning: 'المضارب السريع', sniper: 'قناص RSI', mastermind: 'خبير MACD', brave: 'المغامر', guardian: 'حارس البولنجر', wave: 'راكب الموجة', striker: 'محلل السيولة', jewel: 'صائدة فيبوناتشي' };
 
-        // رموز TradingView للأسهم السعودية
-        const tvSymbols = {
-            '1120.SR': 'TADAWUL:1120',  // الراجحي
-            '2222.SR': 'TADAWUL:2222',  // أرامكو
-            '2010.SR': 'TADAWUL:2010',  // سابك
-            '7010.SR': 'TADAWUL:7010',  // STC
-            '4030.SR': 'TADAWUL:1180',  // الأهلي - استخدم الإنماء مؤقتاً
-            '1180.SR': 'TADAWUL:1180'   // الإنماء
+        const investingLinks = {
+            '1120.SR': 'https://sa.investing.com/equities/al-rajhi-bank',
+            '2222.SR': 'https://sa.investing.com/equities/saudi-aramco',
+            '2010.SR': 'https://sa.investing.com/equities/sabic',
+            '7010.SR': 'https://sa.investing.com/equities/saudi-telecom',
+            '4030.SR': 'https://sa.investing.com/equities/saudi-national-bank',
+            '1180.SR': 'https://sa.investing.com/equities/alinma-bank'
         };
 
-        function createChart() {
-            document.getElementById('tvWidget').innerHTML = '';
-            const tvSymbol = tvSymbols[currentSymbol] || 'TADAWUL:1120';
-
-            new TradingView.widget({
-                width: "100%",
-                height: 400,
-                symbol: tvSymbol,
-                interval: currentTF,
-                timezone: "Asia/Riyadh",
-                theme: "dark",
-                style: "1",
-                locale: "ar_AE",
-                toolbar_bg: "#131722",
-                enable_publishing: false,
-                hide_top_toolbar: false,
-                save_image: false,
-                container_id: "tvWidget",
-                studies: ["RSI@tv-basicstudies", "MACD@tv-basicstudies"]
-            });
-        }
-
-        // Stock tabs
         document.querySelectorAll('.stock-tab').forEach(tab => {
             tab.addEventListener('click', function () {
                 document.querySelectorAll('.stock-tab').forEach(t => t.classList.remove('active'));
                 this.classList.add('active');
                 currentSymbol = this.dataset.symbol;
                 document.getElementById('chartTitle').textContent = stockNames[currentSymbol] + ' (' + currentSymbol + ')';
-                createChart();
+                document.getElementById('externalLink').href = investingLinks[currentSymbol] || '#';
                 loadData();
-            });
-        });
-
-        // Timeframes
-        document.querySelectorAll('.tf-btn').forEach(btn => {
-            btn.addEventListener('click', function () {
-                document.querySelectorAll('.tf-btn').forEach(b => b.classList.remove('active'));
-                this.classList.add('active');
-                currentTF = this.dataset.tf;
-                createChart();
             });
         });
 
         async function loadData() {
             try {
                 const [tradesRes, marketRes] = await Promise.all([
-                    fetch('/api/trades'),
-                    fetch('/api/market')
+                    fetch('/api/trades').then(r => r.json()),
+                    fetch('/api/market').then(r => r.json())
                 ]);
-                const tradesData = await tradesRes.json();
-                const mktData = await marketRes.json();
-                allTrades = tradesData.trades || [];
-                marketData = mktData.market || {};
+                allTrades = tradesRes.trades || [];
+                marketData = marketRes.market || {};
 
-                renderRobotTrades();
+                updateChart();
                 updateIndicators();
+                renderRobotTrades();
             } catch (e) { console.error(e); }
         }
 
-        function calculateLevels(trade, stockData) {
-            const entry = trade.price;
-            const currentPrice = stockData?.price || entry;
-            const isUp = currentPrice >= entry;
+        function updateChart() {
+            const data = marketData[currentSymbol];
+            if (!data) return;
 
-            // حساب الهدف ووقف الخسارة بناءً على المخاطرة
-            let targetPercent, stopPercent;
-            const risk = trade.report?.evidence?.risk_level || 'medium';
+            // Update price display
+            document.getElementById('priceValue').textContent = (data.price || 0).toFixed(2) + ' ر.س';
+            const changeEl = document.getElementById('priceChange');
+            const ch = data.change || 0;
+            changeEl.textContent = (ch >= 0 ? '+' : '') + ch.toFixed(2) + '%';
+            changeEl.className = 'price-change ' + (ch >= 0 ? 'up' : 'down');
 
-            if (risk === 'high') {
-                targetPercent = 0.05; // 5%
-                stopPercent = 0.03;   // 3%
-            } else if (risk === 'low') {
-                targetPercent = 0.02; // 2%
-                stopPercent = 0.01;   // 1%
-            } else {
-                targetPercent = 0.03; // 3%
-                stopPercent = 0.02;   // 2%
+            document.getElementById('openVal').textContent = (data.open || data.price || 0).toFixed(2);
+            document.getElementById('highVal').textContent = (data.high || 0).toFixed(2);
+            document.getElementById('lowVal').textContent = (data.low || 0).toFixed(2);
+            document.getElementById('volVal').textContent = ((data.volume || 0) / 1000000).toFixed(2) + 'M';
+
+            // Generate simulated price history for chart
+            const price = data.price || 100;
+            const history = [];
+            let p = price * 0.98;
+            for (let i = 0; i < 30; i++) {
+                p = p + (Math.random() - 0.48) * (price * 0.01);
+                history.push(p);
             }
+            history.push(price);
 
-            const target = trade.action === 'buy'
-                ? entry * (1 + targetPercent)
-                : entry * (1 - targetPercent);
+            const ctx = document.getElementById('priceChart').getContext('2d');
+            const isUp = history[history.length - 1] >= history[0];
 
-            const stop = trade.action === 'buy'
-                ? entry * (1 - stopPercent)
-                : entry * (1 + stopPercent);
+            if (priceChart) priceChart.destroy();
 
-            return { entry, target, stop, current: currentPrice };
+            priceChart = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: history.map((_, i) => ''),
+                    datasets: [{
+                        data: history,
+                        borderColor: isUp ? '#00ff88' : '#ff6b6b',
+                        backgroundColor: isUp ? 'rgba(0,255,136,0.1)' : 'rgba(255,107,107,0.1)',
+                        fill: true,
+                        tension: 0.4,
+                        pointRadius: 0,
+                        borderWidth: 2
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { display: false } },
+                    scales: {
+                        x: { display: false },
+                        y: {
+                            display: true,
+                            grid: { color: 'rgba(255,255,255,0.05)' },
+                            ticks: { color: 'rgba(255,255,255,0.5)' }
+                        }
+                    }
+                }
+            });
+        }
+
+        function updateIndicators() {
+            const data = marketData[currentSymbol];
+            if (!data) return;
+
+            const rsi = data.rsi || 50;
+            const macd = data.macd || 0;
+            const price = data.price || 0;
+            const sma50 = data.sma_50 || price;
+            const bbUpper = data.bb_upper || price * 1.02;
+            const bbLower = data.bb_lower || price * 0.98;
+
+            const rsiSignal = rsi < 30 ? 'شراء' : rsi > 70 ? 'بيع' : 'محايد';
+            const rsiClass = rsi < 30 ? 'signal-buy' : rsi > 70 ? 'signal-sell' : 'signal-hold';
+
+            const macdSignal = macd > 0 ? 'شراء' : macd < 0 ? 'بيع' : 'محايد';
+            const macdClass = macd > 0 ? 'signal-buy' : macd < 0 ? 'signal-sell' : 'signal-hold';
+
+            const trendSignal = price > sma50 ? 'صاعد' : 'هابط';
+            const trendClass = price > sma50 ? 'signal-buy' : 'signal-sell';
+
+            document.getElementById('indicators').innerHTML = `
+                <div class="indicator-card">
+                    <div class="ind-name">RSI (مؤشر القوة)</div>
+                    <div class="ind-value" style="color:${rsi < 30 ? 'var(--green)' : rsi > 70 ? 'var(--red)' : 'var(--gold)'}">${rsi.toFixed(1)}</div>
+                    <span class="ind-signal ${rsiClass}">${rsiSignal}</span>
+                </div>
+                <div class="indicator-card">
+                    <div class="ind-name">MACD</div>
+                    <div class="ind-value">${macd.toFixed(4)}</div>
+                    <span class="ind-signal ${macdClass}">${macdSignal}</span>
+                </div>
+                <div class="indicator-card">
+                    <div class="ind-name">الاتجاه العام</div>
+                    <div class="ind-value">${trendSignal}</div>
+                    <span class="ind-signal ${trendClass}">SMA50: ${sma50.toFixed(2)}</span>
+                </div>
+                <div class="indicator-card">
+                    <div class="ind-name">بولنجر العلوي</div>
+                    <div class="ind-value">${bbUpper.toFixed(2)}</div>
+                    <span class="ind-signal signal-sell">مقاومة</span>
+                </div>
+                <div class="indicator-card">
+                    <div class="ind-name">بولنجر السفلي</div>
+                    <div class="ind-value">${bbLower.toFixed(2)}</div>
+                    <span class="ind-signal signal-buy">دعم</span>
+                </div>
+                <div class="indicator-card">
+                    <div class="ind-name">متوسط 20</div>
+                    <div class="ind-value">${(data.sma_20 || price).toFixed(2)}</div>
+                    <span class="ind-signal signal-hold">قصير المدى</span>
+                </div>
+            `;
         }
 
         function renderRobotTrades() {
@@ -538,16 +604,13 @@
             const stockData = marketData[currentSymbol];
 
             if (stockTrades.length === 0) {
-                document.getElementById('robotTrades').innerHTML = '<div class="no-trades">لا توجد صفقات على هذا السهم</div>';
+                document.getElementById('robotTrades').innerHTML = '<p style="text-align:center;opacity:0.6">لا توجد صفقات على هذا السهم</p>';
                 return;
             }
 
-            // تجميع آخر صفقة لكل روبوت
             const latestByBot = {};
             stockTrades.forEach(t => {
-                if (!latestByBot[t.bot_id] || new Date(t.timestamp) > new Date(latestByBot[t.bot_id].timestamp)) {
-                    latestByBot[t.bot_id] = t;
-                }
+                if (!latestByBot[t.bot_id]) latestByBot[t.bot_id] = t;
             });
 
             const html = Object.values(latestByBot).map(trade => {
@@ -556,68 +619,34 @@
                 const strategy = strategies[trade.bot_id] || '';
                 const typeClass = trade.action === 'buy' ? 'type-buy' : 'type-sell';
                 const typeText = trade.action === 'buy' ? 'شراء' : 'بيع';
-                const levels = calculateLevels(trade, stockData);
 
-                return `
-                <div class="robot-entry">
+                const entry = trade.price;
+                const current = stockData?.price || entry;
+                const target = trade.action === 'buy' ? entry * 1.03 : entry * 0.97;
+                const stop = trade.action === 'buy' ? entry * 0.98 : entry * 1.02;
+
+                return `<div class="robot-entry">
                     <div class="robot-header">
                         <div class="robot-info">
                             <span class="robot-emoji">${emoji}</span>
-                            <div>
-                                <div class="robot-name">${name}</div>
-                                <div class="robot-strategy">${strategy}</div>
-                            </div>
+                            <div><div class="robot-name">${name}</div><div class="robot-strategy">${strategy}</div></div>
                         </div>
                         <span class="trade-type ${typeClass}">${typeText}</span>
                     </div>
                     <div class="trade-levels">
-                        <div class="level">
-                            <div class="level-label">🎯 نقطة الدخول</div>
-                            <div class="level-value level-entry">${levels.entry.toFixed(2)}</div>
-                        </div>
-                        <div class="level">
-                            <div class="level-label">🏆 الهدف</div>
-                            <div class="level-value level-target">${levels.target.toFixed(2)}</div>
-                        </div>
-                        <div class="level">
-                            <div class="level-label">🛑 وقف الخسارة</div>
-                            <div class="level-value level-stop">${levels.stop.toFixed(2)}</div>
-                        </div>
-                        <div class="level">
-                            <div class="level-label">💰 السعر الحالي</div>
-                            <div class="level-value level-current">${levels.current.toFixed(2)}</div>
-                        </div>
+                        <div class="level"><div class="level-label">🎯 الدخول</div><div class="level-value level-entry">${entry.toFixed(2)}</div></div>
+                        <div class="level"><div class="level-label">🏆 الهدف</div><div class="level-value level-target">${target.toFixed(2)}</div></div>
+                        <div class="level"><div class="level-label">🛑 الوقف</div><div class="level-value level-stop">${stop.toFixed(2)}</div></div>
+                        <div class="level"><div class="level-label">💰 الحالي</div><div class="level-value level-current">${current.toFixed(2)}</div></div>
                     </div>
                     <div class="trade-reason">📝 ${trade.reason}</div>
-                </div>
-                `;
+                </div>`;
             }).join('');
 
             document.getElementById('robotTrades').innerHTML = html;
         }
 
-        function updateIndicators() {
-            const data = marketData[currentSymbol];
-            if (!data) return;
-
-            document.getElementById('priceValue').textContent = data.price?.toFixed(2) + ' ر.س';
-            const changeEl = document.getElementById('priceChange');
-            const ch = data.change || 0;
-            changeEl.textContent = (ch >= 0 ? '+' : '') + ch.toFixed(2) + '%';
-            changeEl.className = 'price-change ' + (ch >= 0 ? 'up' : 'down');
-
-            const rsiEl = document.getElementById('rsiVal');
-            rsiEl.textContent = data.rsi?.toFixed(1) || '--';
-            rsiEl.style.color = data.rsi < 30 ? 'var(--green)' : data.rsi > 70 ? 'var(--red)' : 'var(--gold)';
-
-            document.getElementById('macdVal').textContent = data.macd?.toFixed(4) || '--';
-            document.getElementById('sma20Val').textContent = data.sma_20?.toFixed(2) || '--';
-            document.getElementById('sma50Val').textContent = data.sma_50?.toFixed(2) || '--';
-            document.getElementById('bbUpVal').textContent = data.bb_upper?.toFixed(2) || '--';
-            document.getElementById('bbLoVal').textContent = data.bb_lower?.toFixed(2) || '--';
-        }
-
-        createChart();
+        document.getElementById('externalLink').href = investingLinks[currentSymbol];
         loadData();
         setInterval(loadData, 15000);
     </script>

@@ -3,20 +3,17 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>📋 الصفقات</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>📋 الصفقات المعتمدة</title>
     <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
     <style>
         :root {
-            --bg-primary: #0a0a1a;
-            --bg-secondary: #1a1432;
-            --bg-card: rgba(30, 30, 60, 0.5);
+            --bg: #0a0a1a;
+            --card: rgba(30, 30, 60, 0.5);
             --gold: #ffd700;
-            --gold-light: #ffed4a;
             --green: #00ff88;
             --red: #ff6b6b;
-            --text-primary: #ffffff;
-            --text-secondary: rgba(255, 255, 255, 0.7);
+            --blue: #4facfe;
         }
 
         * {
@@ -27,91 +24,101 @@
 
         body {
             font-family: 'Tajawal', sans-serif;
-            background: linear-gradient(135deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
-            color: var(--text-primary);
+            background: linear-gradient(135deg, #0a0a1a, #1a1432);
+            color: #fff;
             min-height: 100vh;
             padding-bottom: 80px;
         }
 
         .header {
             background: rgba(10, 10, 26, 0.95);
-            backdrop-filter: blur(20px);
             padding: 15px 20px;
             position: sticky;
             top: 0;
             z-index: 100;
-            border-bottom: 1px solid rgba(255, 215, 0, 0.1);
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
         }
 
-        .page-title {
+        .header h1 {
             font-size: 20px;
-            font-weight: 700;
             color: var(--gold);
         }
 
-        .trades-count {
-            background: rgba(255, 215, 0, 0.2);
-            padding: 6px 12px;
-            border-radius: 15px;
+        .header p {
             font-size: 12px;
-            color: var(--gold);
+            opacity: 0.7;
         }
 
         .content {
             padding: 15px;
-            max-width: 600px;
+            max-width: 700px;
             margin: 0 auto;
         }
 
-        .trades-list {
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
+        .stats-bar {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .stat-item {
+            background: var(--card);
+            border-radius: 15px;
+            padding: 15px;
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--gold);
+        }
+
+        .stat-label {
+            font-size: 11px;
+            opacity: 0.7;
         }
 
         .trade-card {
-            background: var(--bg-card);
-            border-radius: 15px;
-            padding: 15px;
-            border: 1px solid rgba(255, 215, 0, 0.1);
-            cursor: pointer;
-            transition: all 0.3s ease;
-        }
-
-        .trade-card:hover {
-            border-color: var(--gold);
-            transform: translateX(-5px);
+            background: var(--card);
+            border-radius: 20px;
+            padding: 20px;
+            margin-bottom: 15px;
+            border-right: 4px solid var(--gold);
         }
 
         .trade-header {
             display: flex;
             justify-content: space-between;
-            align-items: center;
-            margin-bottom: 12px;
+            align-items: flex-start;
+            margin-bottom: 15px;
         }
 
         .trade-bot {
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 12px;
         }
 
         .trade-emoji {
-            font-size: 28px;
+            font-size: 40px;
         }
 
-        .trade-bot-name {
+        .trade-bot-info h3 {
+            font-size: 16px;
             font-weight: 700;
         }
 
-        .trade-action {
-            padding: 5px 15px;
-            border-radius: 15px;
+        .trade-bot-info p {
             font-size: 12px;
-            font-weight: 600;
+            opacity: 0.7;
+        }
+
+        .trade-action {
+            padding: 6px 15px;
+            border-radius: 15px;
+            font-weight: 700;
+            font-size: 13px;
         }
 
         .action-buy {
@@ -124,83 +131,220 @@
             color: var(--red);
         }
 
-        .trade-details {
+        .trade-main {
             display: flex;
             justify-content: space-between;
             align-items: center;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 12px;
+            margin-bottom: 15px;
         }
 
         .trade-symbol {
-            font-size: 18px;
-            font-weight: 700;
+            font-size: 24px;
+            font-weight: 800;
             color: var(--gold);
         }
 
+        .trade-symbol span {
+            font-size: 12px;
+            display: block;
+            opacity: 0.7;
+            font-weight: 400;
+        }
+
         .trade-price {
+            text-align: left;
+        }
+
+        .trade-price-value {
+            font-size: 28px;
+            font-weight: 800;
+        }
+
+        .trade-price-change {
+            font-size: 13px;
+        }
+
+        .trade-details {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .detail-box {
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 10px;
+            padding: 12px;
+        }
+
+        .detail-label {
+            font-size: 11px;
+            opacity: 0.7;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .detail-value {
             font-size: 16px;
-            font-weight: 600;
+            font-weight: 700;
+            margin-top: 5px;
+        }
+
+        .trade-levels {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .level {
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 10px;
+            padding: 12px;
+            text-align: center;
+        }
+
+        .level-icon {
+            font-size: 18px;
+        }
+
+        .level-label {
+            font-size: 10px;
+            opacity: 0.7;
+            margin-top: 3px;
+        }
+
+        .level-value {
+            font-size: 16px;
+            font-weight: 700;
+            margin-top: 5px;
+        }
+
+        .level-entry {
+            color: var(--blue);
+        }
+
+        .level-target {
+            color: var(--green);
+        }
+
+        .level-stop {
+            color: var(--red);
+        }
+
+        .trade-reason {
+            background: rgba(255, 215, 0, 0.05);
+            border-radius: 10px;
+            padding: 12px;
+            margin-bottom: 15px;
+        }
+
+        .trade-reason-label {
+            font-size: 11px;
+            opacity: 0.7;
+            margin-bottom: 5px;
+        }
+
+        .trade-reason-text {
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .trade-indicators {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+            margin-bottom: 15px;
+        }
+
+        .mini-ind {
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 8px;
+            padding: 8px;
+            text-align: center;
+        }
+
+        .mini-ind-label {
+            font-size: 9px;
+            opacity: 0.6;
+        }
+
+        .mini-ind-value {
+            font-size: 12px;
+            font-weight: 700;
         }
 
         .trade-footer {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-top: 12px;
-            padding-top: 12px;
+            padding-top: 15px;
             border-top: 1px solid rgba(255, 255, 255, 0.05);
-        }
-
-        .trade-reason {
-            font-size: 12px;
-            color: var(--text-secondary);
-            max-width: 70%;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
         }
 
         .trade-time {
             font-size: 11px;
-            color: var(--text-secondary);
+            opacity: 0.6;
         }
 
-        .approved-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 5px;
-            background: rgba(0, 255, 136, 0.1);
-            color: var(--green);
-            padding: 3px 10px;
+        .trade-links {
+            display: flex;
+            gap: 8px;
+        }
+
+        .trade-link {
+            background: rgba(79, 172, 254, 0.2);
+            color: var(--blue);
+            padding: 6px 12px;
             border-radius: 10px;
+            text-decoration: none;
             font-size: 11px;
         }
 
-        .empty-state {
-            text-align: center;
-            padding: 60px 20px;
+        .trade-link:hover {
+            background: rgba(79, 172, 254, 0.4);
         }
 
-        .empty-icon {
-            font-size: 60px;
+        .trade-verdict {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 15px;
+            border-radius: 10px;
             margin-bottom: 15px;
         }
 
-        .empty-text {
-            color: var(--text-secondary);
+        .verdict-approved {
+            background: rgba(0, 255, 136, 0.1);
+            border: 1px solid rgba(0, 255, 136, 0.3);
         }
 
-        /* Bottom Nav */
+        .verdict-rejected {
+            background: rgba(255, 107, 107, 0.1);
+            border: 1px solid rgba(255, 107, 107, 0.3);
+        }
+
+        .verdict-icon {
+            font-size: 20px;
+        }
+
+        .verdict-text {
+            font-size: 12px;
+        }
+
         .bottom-nav {
             position: fixed;
             bottom: 0;
             left: 0;
             right: 0;
             background: rgba(10, 10, 26, 0.98);
-            backdrop-filter: blur(20px);
             border-top: 1px solid rgba(255, 215, 0, 0.1);
             display: flex;
             justify-content: space-around;
-            align-items: center;
             padding: 10px 0;
             z-index: 1000;
         }
@@ -211,11 +355,8 @@
             align-items: center;
             gap: 4px;
             text-decoration: none;
-            color: var(--text-secondary);
+            color: rgba(255, 255, 255, 0.7);
             font-size: 11px;
-            padding: 8px 12px;
-            border-radius: 10px;
-            transition: all 0.3s ease;
         }
 
         .nav-item:hover,
@@ -224,128 +365,184 @@
         }
 
         .nav-item.center {
-            background: linear-gradient(135deg, var(--gold), var(--gold-light));
+            background: linear-gradient(135deg, var(--gold), #ffed4a);
             color: #000;
             padding: 12px 20px;
             border-radius: 15px;
             margin-top: -20px;
-            box-shadow: 0 5px 20px rgba(255, 215, 0, 0.3);
         }
 
         .nav-icon {
             font-size: 20px;
-        }
-
-        .nav-item.center .nav-icon {
-            font-size: 24px;
         }
     </style>
 </head>
 
 <body>
     <header class="header">
-        <h1 class="page-title">📋 الصفقات المعتمدة</h1>
-        <span class="trades-count" id="tradesCount">0 صفقة</span>
+        <h1>📋 الصفقات المعتمدة</h1>
+        <p>صفقات تم التحقق منها بواسطة المحقق كونان</p>
     </header>
 
-    <div class="content" id="content">
-        <!-- Loaded dynamically -->
+    <div class="content">
+        <div class="stats-bar" id="statsBar">
+            <div class="stat-item">
+                <div class="stat-value" id="totalCount">0</div>
+                <div class="stat-label">إجمالي الصفقات</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value" id="buyCount">0</div>
+                <div class="stat-label">صفقات شراء</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value" id="sellCount">0</div>
+                <div class="stat-label">صفقات بيع</div>
+            </div>
+        </div>
+
+        <div id="tradesList">جاري التحميل...</div>
     </div>
 
     <nav class="bottom-nav">
-        <a href="/trades" class="nav-item active">
-            <span class="nav-icon">📋</span>
-            <span>الصفقات</span>
-        </a>
-        <a href="/portfolio" class="nav-item">
-            <span class="nav-icon">💼</span>
-            <span>المحفظة</span>
-        </a>
-        <a href="/robots" class="nav-item center">
-            <span class="nav-icon">🤖</span>
-            <span>الروبوتات</span>
-        </a>
-        <a href="/reporter" class="nav-item">
-            <span class="nav-icon">📰</span>
-            <span>الراصد</span>
-        </a>
-        <a href="/more" class="nav-item">
-            <span class="nav-icon">⚙️</span>
-            <span>المزيد</span>
-        </a>
+        <a href="/trades" class="nav-item active"><span class="nav-icon">📋</span><span>الصفقات</span></a>
+        <a href="/portfolio" class="nav-item"><span class="nav-icon">💼</span><span>المحفظة</span></a>
+        <a href="/robots" class="nav-item center"><span class="nav-icon">🤖</span><span>الروبوتات</span></a>
+        <a href="/news" class="nav-item"><span class="nav-icon">📰</span><span>الأخبار</span></a>
+        <a href="/more" class="nav-item"><span class="nav-icon">⚙️</span><span>المزيد</span></a>
     </nav>
 
     <script>
-        const robotEmojis = {
-            'hunter': '🎯', 'analyst': '💭', 'lightning': '⚡',
-            'sniper': '🔫', 'mastermind': '🧠', 'brave': '🦁',
-            'guardian': '🛡️', 'wave': '🌊', 'striker': '💪', 'jewel': '💎'
-        };
+        const stockNames = { '1120.SR': 'الراجحي', '2222.SR': 'أرامكو', '2010.SR': 'سابك', '7010.SR': 'STC', '4030.SR': 'الأهلي', '1180.SR': 'الإنماء' };
+        const emojis = { hunter: '🎯', analyst: '💭', lightning: '⚡', sniper: '🔫', mastermind: '🧠', brave: '🦁', guardian: '🛡️', wave: '🌊', striker: '💪', jewel: '💎' };
+        const names = { hunter: 'رائد', analyst: 'وجدان', lightning: 'بيان', sniper: 'ذيب', mastermind: 'ثامر', brave: 'جسور', guardian: 'رزين', wave: 'صامل', striker: 'حازم', jewel: 'جوهرة' };
+        const strategies = { hunter: 'صياد الترند', analyst: 'محللة المشاعر', lightning: 'المضارب السريع', sniper: 'قناص RSI', mastermind: 'خبير MACD', brave: 'المغامر', guardian: 'حارس البولنجر', wave: 'راكب الموجة', striker: 'محلل السيولة', jewel: 'صائدة فيبوناتشي' };
 
         async function loadTrades() {
             try {
-                const res = await fetch('/api/trades');
-                const data = await res.json();
-                renderTrades(data.trades || []);
-            } catch (error) {
-                console.error('Error loading trades:', error);
-            }
-        }
+                const [tradesRes, marketRes] = await Promise.all([
+                    fetch('/api/trades').then(r => r.json()),
+                    fetch('/api/market').then(r => r.json())
+                ]);
 
-        function renderTrades(trades) {
-            document.getElementById('tradesCount').textContent = `${trades.length} صفقة`;
+                const trades = tradesRes.trades || [];
+                const market = marketRes.market || {};
 
-            if (trades.length === 0) {
-                document.getElementById('content').innerHTML = `
-                    <div class="empty-state">
-                        <div class="empty-icon">📊</div>
-                        <p class="empty-text">لا توجد صفقات معتمدة بعد</p>
-                        <p class="empty-text" style="font-size: 12px; margin-top: 10px;">الروبوتات تعمل على تحليل السوق...</p>
-                    </div>
-                `;
-                return;
-            }
+                // Stats
+                document.getElementById('totalCount').textContent = trades.length;
+                document.getElementById('buyCount').textContent = trades.filter(t => t.action === 'buy').length;
+                document.getElementById('sellCount').textContent = trades.filter(t => t.action === 'sell').length;
 
-            const tradesHTML = trades.map(trade => {
-                const emoji = robotEmojis[trade.bot_id] || '🤖';
-                const actionClass = trade.action === 'buy' ? 'action-buy' : 'action-sell';
-                const actionText = trade.action === 'buy' ? 'شراء' : 'بيع';
+                if (trades.length === 0) {
+                    document.getElementById('tradesList').innerHTML = '<p style="text-align:center;padding:50px;opacity:0.6">لا توجد صفقات معتمدة بعد</p>';
+                    return;
+                }
 
-                return `
-                    <div class="trade-card" onclick="viewTrade(${trade.id})">
+                const html = trades.map((trade, idx) => {
+                    const emoji = emojis[trade.bot_id] || '🤖';
+                    const botName = names[trade.bot_id] || trade.bot_name;
+                    const strategy = strategies[trade.bot_id] || '';
+                    const stockName = stockNames[trade.symbol] || trade.symbol;
+                    const actionClass = trade.action === 'buy' ? 'action-buy' : 'action-sell';
+                    const actionText = trade.action === 'buy' ? 'شراء' : 'بيع';
+
+                    const currentPrice = market[trade.symbol]?.price || trade.price;
+                    const change = ((currentPrice - trade.price) / trade.price * 100);
+                    const changeClass = change >= 0 ? 'style="color:var(--green)"' : 'style="color:var(--red)"';
+
+                    const entry = trade.price;
+                    const target = trade.action === 'buy' ? entry * 1.03 : entry * 0.97;
+                    const stop = trade.action === 'buy' ? entry * 0.98 : entry * 1.02;
+
+                    const report = trade.report || {};
+                    const snapshot = report.market_snapshot || {};
+                    const rsi = snapshot.rsi || market[trade.symbol]?.rsi || 50;
+                    const macd = snapshot.macd || market[trade.symbol]?.macd || 0;
+                    const volume = snapshot.volume || market[trade.symbol]?.volume || 0;
+
+                    const investingLink = `https://sa.investing.com/equities/${stockName.toLowerCase().replace(/\s/g, '-')}`;
+
+                    return `<div class="trade-card">
                         <div class="trade-header">
                             <div class="trade-bot">
                                 <span class="trade-emoji">${emoji}</span>
-                                <span class="trade-bot-name">${trade.bot_name}</span>
+                                <div class="trade-bot-info">
+                                    <h3>${botName}</h3>
+                                    <p>${strategy}</p>
+                                </div>
                             </div>
                             <span class="trade-action ${actionClass}">${actionText}</span>
                         </div>
+                        
+                        <div class="trade-main">
+                            <div class="trade-symbol">${stockName}<span>${trade.symbol}</span></div>
+                            <div class="trade-price">
+                                <div class="trade-price-value">${trade.price.toFixed(2)} ر.س</div>
+                                <div class="trade-price-change" ${changeClass}>${change >= 0 ? '+' : ''}${change.toFixed(2)}% منذ الدخول</div>
+                            </div>
+                        </div>
+                        
+                        <div class="trade-verdict verdict-approved">
+                            <span class="verdict-icon">✅</span>
+                            <span class="verdict-text">معتمدة من المحقق كونان - تم التحقق من جميع الأدلة</span>
+                        </div>
+                        
+                        <div class="trade-levels">
+                            <div class="level">
+                                <div class="level-icon">🎯</div>
+                                <div class="level-label">نقطة الدخول</div>
+                                <div class="level-value level-entry">${entry.toFixed(2)}</div>
+                            </div>
+                            <div class="level">
+                                <div class="level-icon">🏆</div>
+                                <div class="level-label">الهدف</div>
+                                <div class="level-value level-target">${target.toFixed(2)}</div>
+                            </div>
+                            <div class="level">
+                                <div class="level-icon">🛑</div>
+                                <div class="level-label">وقف الخسارة</div>
+                                <div class="level-value level-stop">${stop.toFixed(2)}</div>
+                            </div>
+                        </div>
+                        
                         <div class="trade-details">
-                            <span class="trade-symbol">${trade.symbol}</span>
-                            <span class="trade-price">${trade.price?.toFixed(2)} ر.س</span>
+                            <div class="detail-box">
+                                <div class="detail-label">💰 السعر الحالي</div>
+                                <div class="detail-value" ${changeClass}>${currentPrice.toFixed(2)} ر.س</div>
+                            </div>
+                            <div class="detail-box">
+                                <div class="detail-label">📊 حجم التداول</div>
+                                <div class="detail-value">${(volume / 1000000).toFixed(2)}M</div>
+                            </div>
                         </div>
+                        
+                        <div class="trade-indicators">
+                            <div class="mini-ind"><div class="mini-ind-label">RSI</div><div class="mini-ind-value" style="color:${rsi < 30 ? 'var(--green)' : rsi > 70 ? 'var(--red)' : 'var(--gold)'}">${rsi.toFixed(1)}</div></div>
+                            <div class="mini-ind"><div class="mini-ind-label">MACD</div><div class="mini-ind-value">${macd.toFixed(3)}</div></div>
+                            <div class="mini-ind"><div class="mini-ind-label">الأعلى</div><div class="mini-ind-value">${(snapshot.high || 0).toFixed(2)}</div></div>
+                            <div class="mini-ind"><div class="mini-ind-label">الأدنى</div><div class="mini-ind-value">${(snapshot.low || 0).toFixed(2)}</div></div>
+                        </div>
+                        
+                        <div class="trade-reason">
+                            <div class="trade-reason-label">📝 سبب الدخول:</div>
+                            <div class="trade-reason-text">${trade.reason}</div>
+                        </div>
+                        
                         <div class="trade-footer">
-                            <span class="trade-reason">${trade.reason}</span>
-                            <span class="approved-badge">✓ معتمدة</span>
+                            <span class="trade-time">🕐 ${new Date(trade.timestamp).toLocaleString('ar-SA')}</span>
+                            <div class="trade-links">
+                                <a href="/trade/${trade.id}" class="trade-link">📋 التفاصيل</a>
+                                <a href="${investingLink}" target="_blank" class="trade-link">🔗 تحقق</a>
+                            </div>
                         </div>
-                    </div>
-                `;
-            }).join('');
+                    </div>`;
+                }).join('');
 
-            document.getElementById('content').innerHTML = `
-                <div class="trades-list">
-                    ${tradesHTML}
-                </div>
-            `;
+                document.getElementById('tradesList').innerHTML = html;
+            } catch (e) { console.error(e); }
         }
 
-        function viewTrade(tradeId) {
-            window.location.href = `/trade/${tradeId}`;
-        }
-
-        // Auto refresh
         loadTrades();
-        setInterval(loadTrades, 10000);
+        setInterval(loadTrades, 30000);
     </script>
 </body>
 
